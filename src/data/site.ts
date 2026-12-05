@@ -6,7 +6,7 @@ export const b = (en: string, cn: string): Text => ({ en, 'zh-cn': cn });
 export const t = (text: Text, lang: Locale) => text[lang];
 export const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 export const url = (lang: Locale, slug = '') => asset(`${lang}/${slug ? `${slug}/` : ''}`);
-export const verified = '2026-11-19';
+export const verified = '2026-12-04';
 export const repos = {hagency:'https://github.com/hagency-org/hagency-server',robrix2:'https://github.com/hagency-org/hagency-desktop',palpo:'https://github.com/palpo-im/palpo'};
 export type Feature = { title: Text; body: Text };
 export type Project = {id: keyof typeof repos; name:string; number:string; color:string; role:Text; headline:Text; description:Text; short:Text; version:string; date:string; technology:string[]; features:Feature[]; preview:Text; install:string};
@@ -57,8 +57,8 @@ export const ui = {
     "zh-cn": "了解项目"
   },
   "allProjects": {
-    "en": "Two applications. One Matrix foundation.",
-    "zh-cn": "两个应用，一个 Matrix 基础。"
+    "en": "Desktop, Server, and the Matrix core.",
+    "zh-cn": "桌面端、服务端与 Matrix 基座。"
   },
   "search": {
     "en": "Search",
@@ -137,8 +137,8 @@ export const ui = {
     "zh-cn": "Hagency Desktop 与 Server 基于开源基础构建，Palpo、Pasion、Makepad 和 Robius 保留各自的许可与署名。"
   },
   "lastVerified": {
-    "en": "Updated November 19, 2026",
-    "zh-cn": "更新于 2026 年 11 月 19 日"
+    "en": "Updated December 4, 2026",
+    "zh-cn": "更新于 2026 年 12 月 4 日"
   },
   "readGuide": {
     "en": "Read the guide",
@@ -276,8 +276,8 @@ export const home = {
     "zh-cn": "你的 Agent，你的对话，由你决定。"
   },
   "description": {
-    "en": "Bring Codex, Claude Code and Octos into Matrix conversations. Connect your local runtime, set permissions and token limits, and keep progress and results beside the people doing the work.",
-    "zh-cn": "让 Codex、Claude Code 和 Octos 进入 Matrix 对话。连接本地运行时，设定权限与 token 限额，让进展和成果留在团队正在协作的地方。"
+    "en": "Bring Codex, Claude Code, Octos and Antigravity into Matrix conversations. Auto-discover your signed-in local CLIs, set permissions and token limits, and keep progress and results beside the people doing the work.",
+    "zh-cn": "让 Codex、Claude Code、Octos 与 Antigravity 进入 Matrix 对话。自动发现本机已登录 CLI，设定权限与 token 限额，让进展和成果留在团队正在协作的地方。"
   },
   "values": [
     {
@@ -310,8 +310,8 @@ export const home = {
     "zh-cn": "Desktop 提供聊天、Projects、Agents 和本地 owner daemon。Server 在一个 Rust 进程中集成 Palpo、Pasion 登录与 Agent 管理，不再需要独立 Fleet 或旧版配套控制台。"
   },
   "projectsLabel": {
-    "en": "02 / MEET THE PROJECTS",
-    "zh-cn": "02 / 认识项目"
+    "en": "04 / THE OPEN ECOSYSTEM",
+    "zh-cn": "04 / 开源项目生态"
   },
   "workflowLabel": {
     "en": "03 / FROM CONVERSATION TO RESULT",
@@ -377,8 +377,8 @@ export const home = {
     "zh-cn": "找到属于你的开始。"
   },
   "updatesLabel": {
-    "en": "06 / IN THE OPEN",
-    "zh-cn": "06 / 开放进行时"
+    "en": "07 / IN THE OPEN",
+    "zh-cn": "07 / 开放进行时"
   },
   "updatesTitle": {
     "en": "Ideas, progress, and what’s next.",
@@ -401,20 +401,20 @@ export const projects: Project[] = [
       "zh-cn": "与团队对话，\n与 Agent 协作。"
     },
     "description": {
-      "en": "A Rust/Makepad Matrix client with native Projects, Agents, chat and local execution. Choose Codex, Claude Code or Octos; keep model profiles, permissions and usage scoped to the right owner and conversation.",
-      "zh-cn": "基于 Rust/Makepad 的 Matrix 客户端，原生集成 Projects、Agents、聊天与本地执行。选择 Codex、Claude Code 或 Octos，让模型配置、权限和用量对应正确的所有者与对话。"
+      "en": "A Rust/Makepad Matrix client with native Projects, Agents, chat and local execution. Auto-discover signed-in Codex, Claude Code, Octos and Antigravity CLIs; keep model profiles, permissions and usage scoped to the right owner and conversation.",
+      "zh-cn": "基于 Rust/Makepad 的 Matrix 客户端，原生集成 Projects、Agents、聊天与本地执行。自动发现本机已登录的 Codex、Claude Code、Octos 与 Antigravity，让模型配置、权限和用量对应正确的所有者与对话。"
     },
     "short": {
-      "en": "Chat, local runtimes and Agent controls.",
-      "zh-cn": "聊天、本地运行时与 Agent 控制。"
+      "en": "Chat, 4 local runtimes and Agent controls.",
+      "zh-cn": "聊天、4 大本地运行时与 Agent 控制。"
     },
-    "version": "0.5.0-rc.14",
-    "date": "2026-11-20",
+    "version": "0.5.0-rc.22",
+    "date": "2026-12-04",
     "technology": [
       "Rust",
       "Makepad",
       "Matrix",
-      "Codex · Claude · Octos"
+      "Codex · Claude · Octos · Antigravity"
     ],
     "features": [
       {
@@ -459,8 +459,8 @@ export const projects: Project[] = [
       }
     ],
     "preview": {
-      "en": "rc.14 provides Apple Silicon macOS and Windows x86-64 installers, with Windows setup improvements, clearer sign-in feedback and account-aware background hosting.",
-      "zh-cn": "rc.14 提供 Apple Silicon macOS 与 Windows x86-64 安装包，包含 Windows 配置改进、更清晰的登录反馈与按账户管理的后台托管。"
+      "en": "rc.22 provides Apple Silicon macOS and Windows x86-64 installers with unified cross-platform auto-discovery and local sign-in reuse for Codex, Claude Code, Octos and Antigravity (ACP v1), inline pool-user search, Claude container confinement, and macOS layout polish.",
+      "zh-cn": "rc.22 提供 Apple Silicon macOS 与 Windows x86-64 安装包，支持 Codex、Claude Code、Octos 与 Antigravity（ACP v1）跨平台自动发现与已登录账号复用、资源池内联搜人、Claude 容器隔离及 macOS 界面适配。"
     },
     "install": "git clone https://github.com/hagency-org/hagency-desktop.git\ncd hagency-desktop\n# See README.md for development setup."
   },
@@ -486,7 +486,7 @@ export const projects: Project[] = [
       "zh-cn": "Pasion 登录、Matrix 与 Agent 管理。"
     },
     "version": "source",
-    "date": "2026-11-19",
+    "date": "2026-12-04",
     "technology": [
       "Rust",
       "Palpo",

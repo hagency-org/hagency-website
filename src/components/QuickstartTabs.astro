@@ -1,0 +1,109 @@
+---
+import { t, url, b, paths, type Locale } from '@/data/site';
+import { quickstartData } from '@/data/home-interactive';
+import Icon from './Icon.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const escapeHtml = (s: string) =>
+  s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const highlightShellSegment = (segment: string) => {
+  const bins = new Set(['curl', 'shasum', 'codex', 'git', 'cd', 'just', 'umask', 'mkdir', 'openssl', 'docker', 'bash', 'cargo']);
+  let expectBin = true;
+  return segment
+    .split(/(\s+)/)
+    .map((tok) => {
+      if (!tok || /^\s+$/.test(tok)) return tok;
+      if (tok === '&&' || tok === '>') {
+        expectBin = tok === '&&';
+        return `<span class="cl-op">${escapeHtml(tok)}</span>`;
+      }
+      if (expectBin && bins.has(tok)) {
+        expectBin = false;
+        return `<span class="cl-bin">${escapeHtml(tok)}</span>`;
+      }
+      expectBin = false;
+      if (/^--?[a-zA-Z0-9-]+$/.test(tok)) return `<span class="cl-flag">${escapeHtml(tok)}</span>`;
+      if (/^https?:\/\//.test(tok) || /\.(dmg|txt|sh|git)$/.test(tok)) return `<span class="cl-url">${escapeHtml(tok)}</span>`;
+      return escapeHtml(tok);
+    })
+    .join('');
+};
+const plainCode = (tab: typeof quickstartData.tabs[number]) =>
+  tab.lines.map((line) => t(line.text, lang)).join('\n');
+const renderCodeHtml = (tab: typeof quickstartData.tabs[number]) =>
+  tab.lines
+    .map((line) => {
+      const raw = t(line.text, lang);
+      if (line.kind === 'blank') return '<span class="cl-blank"></span>';
+      if (line.kind === 'comment') return `<span class="cl-comment">${escapeHtml(raw)}</span>`;
+      const inlineCommentIdx = raw.indexOf('  #');
+      if (inlineCommentIdx !== -1) {
+        const cmdPart = raw.slice(0, inlineCommentIdx);
+        const commentPart = raw.slice(inlineCommentIdx);
+        return `<span class="cl-cmd"><span class="cl-prompt">$ </span>${highlightShellSegment(cmdPart)}<span class="cl-comment">${escapeHtml(commentPart)}</span></span>`;
+      }
+      return `<span class="cl-cmd"><span class="cl-prompt">$ </span>${highlightShellSegment(raw)}</span>`;
+    })
+    .join('\n');
+---
+<section class="sec border-top" id="quickstart">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><span class="status-dot"></span>{t(quickstartData.eyebrow, lang)}</span>
+        <h2>{t(quickstartData.title, lang)}</h2>
+        <p class="lede">{t(quickstartData.lead, lang)}</p>
+      </div>
+      <a class="btn-outline btn-sm" href={url(lang, 'docs')}>{t(b('Browse all setup guides', '查看完整部署指南'), lang)} →</a>
+    </div>
+
+    <div class="qs-shell reveal" data-quickstart>
+      <div class="qs-tabs" role="tablist" aria-label={t(b('Choose installation path', '选择安装路径'), lang)}>
+        {quickstartData.tabs.map((tab, i) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['qs-tab', { active: i === 0 }]}
+            data-qs-tab={tab.id}
+            aria-selected={i === 0 ? 'true' : 'false'}
+          >
+            {t(tab.label, lang)}
+          </button>
+        ))}
+      </div>
+
+      {quickstartData.tabs.map((tab, i) => (
+        <div class="qs-panel" data-qs-panel={tab.id} hidden={i !== 0}>
+          <div class="term-window">
+            <div class="term-bar">
+              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="term-caption">{t(tab.caption, lang)}</span>
+              <button
+                type="button"
+                class="term-copy"
+                data-copy-text={plainCode(tab)}
+                data-copied-label={t(b('Copied', '已复制'), lang)}
+              >
+                {t(b('Copy', '复制'), lang)}
+              </button>
+            </div>
+            <pre class="term-code" tabindex="0"><code set:html={renderCodeHtml(tab)} /></pre>
+          </div>
+        </div>
+      ))}
+
+      <div class="qs-paths">
+        {paths.map((path) => (
+          <a class="qs-path-card" data-spotlight href={url(lang, path.href)}>
+            <span class="qs-path-icon"><Icon name={path.icon} size={20} /></span>
+            <div>
+              <strong>{t(path.title, lang)}</strong>
+              <p>{t(path.description, lang)}</p>
+            </div>
+            <span class="qs-path-arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

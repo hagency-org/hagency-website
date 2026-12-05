@@ -1,0 +1,183 @@
+---
+import { t, b, type Locale } from '@/data/site';
+import { sandboxData } from '@/data/home-interactive';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const netNodes = ['member', 'room', 'server'] as const;
+const localNodes = ['daemon', 'cli'] as const;
+const firstScenario = sandboxData.scenarios[0];
+const firstStep = firstScenario.steps[0];
+const localizedScenarios = sandboxData.scenarios.map((sc) => ({
+  id: sc.id,
+  steps: sc.steps.map((st) => ({
+    phase: st.phase,
+    activeNodes: st.activeNodes,
+    activeEdges: st.activeEdges,
+    roomAuthor: st.roomAuthor,
+    roomBadge: t(st.roomBadge, lang),
+    roomMessage: t(st.roomMessage, lang),
+    traceEvents: st.traceEvents,
+    custody: t(st.custody, lang),
+    boundary: t(st.boundary, lang),
+    transport: st.transport
+  }))
+}));
+---
+<section class="night-band nb-sandbox" id="sandbox">
+  <div class="dotgrid" aria-hidden="true"></div>
+  <div class="sandbox-glow" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><span class="status-dot"></span>{t(sandboxData.eyebrow, lang)}</span>
+        <h2>{t(sandboxData.title, lang)}</h2>
+        <p class="lede">{t(sandboxData.lead, lang)}</p>
+      </div>
+    </div>
+
+    <div
+      class="sandbox-split-shell reveal"
+      data-collab-sandbox
+      data-scenarios={JSON.stringify(localizedScenarios)}
+      data-play-label={t(sandboxData.playLabel, lang)}
+      data-pause-label={t(sandboxData.pauseLabel, lang)}
+      data-next-label={t(sandboxData.nextLabel, lang)}
+    >
+      <!-- Left Scenario Rail (Original Hagency Layout) -->
+      <div class="sb-rail">
+        <div class="sb-rail-top">
+          <div class="sandbox-phase">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span data-sb-phase>{firstStep.phase}</span>
+          </div>
+          <div class="sandbox-controls">
+            <button type="button" class="sb-btn sb-btn-primary" data-sb-play>
+              ▶ {t(sandboxData.playLabel, lang)}
+            </button>
+            <button type="button" class="sb-btn" data-sb-next>
+              {t(sandboxData.nextLabel, lang)} (2/3)
+            </button>
+            <button type="button" class="sb-btn" data-sb-reset aria-label={t(sandboxData.resetLabel, lang)}>
+              ↺
+            </button>
+          </div>
+        </div>
+
+        <div class="sb-rail-list" role="tablist" aria-label={t(b('Select workflow scenario', '选择协作场景'), lang)}>
+          {sandboxData.scenarios.map((sc, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['sc-rail-btn', { active: idx === 0 }]}
+              data-sb-scenario={sc.id}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              <span class="sc-kicker">{sc.num} · {t(sc.kicker, lang)}</span>
+              <strong>{t(sc.title, lang)}</strong>
+              <small>{t(sc.summary, lang)}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Two-Zone Trust-Boundary Stage -->
+      <div class="sb-stage">
+        <div class="sb-zones" aria-label={t(b('Network zone and owner local custody zone', '加密网络域与本机托管域'), lang)}>
+          <!-- Zone A: Network Zone -->
+          <div class="sb-zone sb-zone-net">
+            <div class="zone-label">{t(sandboxData.zoneNetwork, lang)}</div>
+            <div class="zone-nodes">
+              {netNodes.map((key, idx) => (
+                <>
+                  {idx > 0 && (
+                    <div class:list={['sb-link', { active: firstStep.activeEdges.includes(idx - 1) }]} data-sb-edge={idx - 1} aria-hidden="true">
+                      <span class="sb-link-track"></span>
+                      <span class="sb-link-pulse"></span>
+                    </div>
+                  )}
+                  <div class:list={['sb-node', { active: firstStep.activeNodes.includes(key) }]} data-sb-node={key}>
+                    <span class="sb-node-dot" aria-hidden="true"></span>
+                    <strong>{t(sandboxData.nodes[key].title, lang)}</strong>
+                    <span>{typeof sandboxData.nodes[key].sub === 'string' ? sandboxData.nodes[key].sub : t(sandboxData.nodes[key].sub, lang)}</span>
+                  </div>
+                </>
+              ))}
+            </div>
+          </div>
+
+          <!-- Glowing Custody Firewall Divider (Edge 2: Server <-> Daemon) -->
+          <div class:list={['sb-firewall', { active: firstStep.activeEdges.includes(2) }]} data-sb-edge="2">
+            <span class="fw-line" aria-hidden="true"></span>
+            <span class="fw-pill">{t(sandboxData.firewallText, lang)}</span>
+            <span class="fw-line" aria-hidden="true"></span>
+          </div>
+
+          <!-- Zone B: Owner Machine Local Custody Zone -->
+          <div class="sb-zone sb-zone-local">
+            <div class="zone-label zone-label-mint">{t(sandboxData.zoneLocal, lang)}</div>
+            <div class="zone-nodes">
+              {localNodes.map((key, idx) => (
+                <>
+                  {idx > 0 && (
+                    <div class:list={['sb-link', { active: firstStep.activeEdges.includes(3) }]} data-sb-edge="3" aria-hidden="true">
+                      <span class="sb-link-track"></span>
+                      <span class="sb-link-pulse"></span>
+                    </div>
+                  )}
+                  <div class:list={['sb-node', { active: firstStep.activeNodes.includes(key) }]} data-sb-node={key}>
+                    <span class="sb-node-dot" aria-hidden="true"></span>
+                    <strong>{t(sandboxData.nodes[key].title, lang)}</strong>
+                    <span>{typeof sandboxData.nodes[key].sub === 'string' ? sandboxData.nodes[key].sub : t(sandboxData.nodes[key].sub, lang)}</span>
+                  </div>
+                </>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Inline Custody Strip -->
+        <div class="sb-strip">
+          <span><strong>{t(b('Custody', '凭据'), lang)}:</strong> <em class="m-teal" data-sb-custody>{t(firstStep.custody, lang)}</em></span>
+          <span><strong>{t(b('Boundary', '边界'), lang)}:</strong> <em class="m-blue" data-sb-boundary>{t(firstStep.boundary, lang)}</em></span>
+          <span><strong>{t(b('Wire', '协议'), lang)}:</strong> <em class="m-amber" data-sb-transport>{firstStep.transport}</em></span>
+        </div>
+
+        <!-- Room Event + Syntax-Colored Rust Trace -->
+        <div class="sb-split">
+          <div class="sb-panel">
+            <div class="sb-panel-head">
+              <span>{t(sandboxData.roomPanelTitle, lang)}</span>
+              <span class="sb-pill" data-sb-badge>{t(firstStep.roomBadge, lang)}</span>
+            </div>
+            <div class="sb-room-body">
+              <div class="sb-author" data-sb-author>{firstStep.roomAuthor}</div>
+              <p class="sb-message" data-sb-message>{t(firstStep.roomMessage, lang)}</p>
+            </div>
+          </div>
+
+          <div class="sb-panel sb-panel-trace">
+            <div class="sb-panel-head">
+              <span>{t(sandboxData.tracePanelTitle, lang)}</span>
+              <span class="sb-proto-tag">{t(sandboxData.traceTag, lang)}</span>
+            </div>
+            <div class="sb-trace-list" data-sb-trace>
+              {firstStep.traceEvents.map((ev) => (
+                <div class="trace-item">
+                  <div class="trace-meta">
+                    <span class:list={['trace-kind', `tk-${ev.kind.toLowerCase()}`]}>{ev.kind}</span>
+                    <span class="trace-time">{ev.time}</span>
+                  </div>
+                  <div class="trace-code">
+                    <span class="tc-fn">{ev.fnName}</span>
+                    <span class="tc-detail">{ev.detail}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

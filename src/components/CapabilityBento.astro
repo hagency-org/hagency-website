@@ -1,0 +1,227 @@
+---
+import { t, url, b, type Locale } from '@/data/site';
+import { bentoData } from '@/data/home-interactive';
+import Icon from './Icon.astro';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const svgCopy = bentoData.stack.svg;
+---
+<section class="sec" id="capabilities-overview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><span class="status-dot"></span>{t(bentoData.eyebrow, lang)}</span>
+        <h2>{t(bentoData.title, lang)}</h2>
+        <p class="lede">{t(bentoData.lead, lang)}</p>
+      </div>
+      <a class="btn-outline btn-sm" href={url(lang, 'capabilities')}>{t(bentoData.cta, lang)} →</a>
+    </div>
+
+    <div class="bento-grid">
+      <!-- Card 1: Cross-Platform Auto-Discovery Radar -->
+      <article class="bento-card b-discover reveal" data-spotlight data-accent="teal" data-discovery-card>
+        <div class="bento-card-head">
+          <span class="pill-chip chip-teal"><i class="d"></i>{t(bentoData.discovery.chip, lang)}</span>
+          <div class="seg-switch" role="group" aria-label={t(b('Operating system discovery paths', '切换操作系统发现路径'), lang)}>
+            {bentoData.discovery.oses.map((os, i) => (
+              <button type="button" class:list={['seg-btn', { active: i === 0 }]} data-os-btn={os.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                {os.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <h3>{t(bentoData.discovery.title, lang)}</h3>
+        <p class="bento-desc">{t(bentoData.discovery.body, lang)}</p>
+
+        <div class="mini-well">
+          {bentoData.discovery.oses.map((os, i) => (
+            <div class="os-pane" data-os-pane={os.id} hidden={i !== 0}>
+              <div class="well-bar">
+                <span class="well-label">{t(os.daemonLabel, lang)}</span>
+                <span class="well-badge">4 / 4 {t(b('detected', '已发现'), lang)}</span>
+              </div>
+              <div class="scan-paths">
+                {os.paths.map((p) => <code>{p}</code>)}
+              </div>
+              <div class="detected-grid">
+                {os.detected.map((item) => (
+                  <div class="detected-row">
+                    <strong>{item.name}</strong>
+                    <code>{item.resolved}</code>
+                    <span class="detected-cfg">{item.configDir}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div class="custody-states">
+            <div class="state-pills" role="group" aria-label={t(b('Inspect 3-state connection custody', '切换三态连接托管'), lang)}>
+              {bentoData.discovery.states.map((st, i) => (
+                <button type="button" class:list={['state-btn', { active: i === 0 }]} data-custody-btn={st.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {t(st.label, lang)}
+                </button>
+              ))}
+            </div>
+            {bentoData.discovery.states.map((st, i) => (
+              <p class="state-readout" data-custody-pane={st.id} hidden={i !== 0}>
+                <code class="state-marker">{t(st.marker, lang)}</code>
+                <span>{t(st.detail, lang)}</span>
+              </p>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Owner-Approved Resource Pools -->
+      <article class="bento-card b-pools reveal" data-spotlight data-accent="amber" data-pool-card>
+        <div class="bento-card-head">
+          <span class="pill-chip chip-amber"><i class="d"></i>{t(bentoData.pools.chip, lang)}</span>
+        </div>
+
+        <h3>{t(bentoData.pools.title, lang)}</h3>
+        <p class="bento-desc">{t(bentoData.pools.body, lang)}</p>
+
+        <div class="mini-well">
+          <div class="pool-toggle" role="group" aria-label={t(b('Toggle sharing mode', '切换共享模式'), lang)}>
+            {bentoData.pools.modes.map((m, i) => (
+              <button type="button" class:list={['pool-mode-btn', { active: i === 0 }]} data-pool-btn={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                {t(m.label, lang)}
+              </button>
+            ))}
+          </div>
+
+          {bentoData.pools.modes.map((m, i) => (
+            <div class="pool-readout" data-pool-pane={m.id} hidden={i !== 0}>
+              <div class="pool-status-row">
+                <span class="pool-badge">{t(m.badge, lang)}</span>
+                <code>{m.user}</code>
+              </div>
+
+              <div class="quota-meter">
+                <div class="quota-meter-head">
+                  <span>{t(b('Postpaid Ledger Meter', '后付费账本用量'), lang)}</span>
+                  <strong>{t(m.meterText, lang)}</strong>
+                </div>
+                <div class="quota-bar" aria-hidden="true">
+                  <i style={`width: ${m.meterPct}%`}></i>
+                </div>
+              </div>
+
+              <dl class="pool-kv">
+                <div>
+                  <dt>{t(b('Quota ceiling', '额度上限'), lang)}</dt>
+                  <dd>{typeof m.ceiling === 'string' ? m.ceiling : t(m.ceiling, lang)}</dd>
+                </div>
+                <div>
+                  <dt>{t(b('Isolation', '运行隔离'), lang)}</dt>
+                  <dd>{t(m.isolation, lang)}</dd>
+                </div>
+              </dl>
+              <p class="pool-note">{t(m.note, lang)}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <!-- Card 3: Matrix Spaces & Shared Project Folders -->
+      <article class="bento-card b-spaces reveal" data-spotlight data-accent="blue" data-space-card>
+        <div class="bento-card-head">
+          <span class="pill-chip chip-blue"><i class="d"></i>{t(bentoData.spaces.chip, lang)}</span>
+        </div>
+
+        <h3>{t(bentoData.spaces.title, lang)}</h3>
+        <p class="bento-desc">{t(bentoData.spaces.body, lang)}</p>
+
+        <div class="mini-well">
+          <div class="room-tabs" role="group" aria-label={t(b('Select room inside Space', '切换 Space 内子房间'), lang)}>
+            {bentoData.spaces.rooms.map((rm, i) => (
+              <button type="button" class:list={['room-tab-btn', { active: i === 0 }]} data-room-btn={rm.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span>{rm.name}</span>
+              </button>
+            ))}
+          </div>
+
+          {bentoData.spaces.rooms.map((rm, i) => (
+            <div class="room-pane" data-room-pane={rm.id} hidden={i !== 0}>
+              <div class="room-pane-top">
+                <strong>{rm.name}</strong>
+                <span class="room-acl-pill">{t(rm.badge, lang)}</span>
+              </div>
+              <ul class="room-facts">
+                <li><Icon name="people" size={14} /><span>{t(rm.members, lang)}</span></li>
+                <li><Icon name="code" size={14} /><span>{t(rm.folder, lang)}</span></li>
+                <li><Icon name="shield" size={14} /><span>{t(rm.policy, lang)}</span></li>
+              </ul>
+            </div>
+          ))}
+        </div>
+      </article>
+
+      <!-- Card 4: Pure Rust Full-Stack Architecture (Accurate Trust Boundary SVG) -->
+      <article class="bento-card b-stack reveal" data-spotlight data-accent="iris">
+        <div class="stack-split">
+          <div>
+            <span class="pill-chip chip-iris"><i class="d"></i>{t(bentoData.stack.chip, lang)}</span>
+            <h3>{t(bentoData.stack.title, lang)}</h3>
+            <p class="bento-desc">{t(bentoData.stack.body, lang)}</p>
+            <div class="prim-methods">
+              {bentoData.stack.tags.map((tag) => <code>{tag}</code>)}
+            </div>
+            <a class="text-link" style="margin-top:20px" href={url(lang, 'architecture')}>
+              {t(b('Inspect the interactive architecture map', '打开交互式系统架构图'), lang)}
+              <Icon size={16} />
+            </a>
+          </div>
+
+          <div class="mini-well stack-svg-well">
+            <svg class="stack-flow-svg" viewBox="0 0 420 250" fill="none" role="img" aria-label={t(b('Hagency Desktop, Server, Owner Daemon and Local CLI trust boundary', 'Hagency Desktop、Server、守护进程与本地 CLI 信任边界'), lang)}>
+              <!-- Local Machine Trust Boundary Enclosure -->
+              <rect x="10" y="10" width="236" height="230" rx="16" class="svg-boundary" />
+              <text x="128" y="28" text-anchor="middle" class="svg-boundary-label">{t(svgCopy.boundary, lang)}</text>
+
+              <!-- Accurate Node-to-Node Edges -->
+              <!-- Desktop <-> Server (Matrix E2EE) -->
+              <path d="M168 68 H274" stroke="var(--cobalt-bright)" stroke-width="2" stroke-dasharray="5 5" class="anim-dash" />
+              <!-- Server <-> Owner Daemon (poll-v6) -->
+              <path d="M342 100 V136 H168" stroke="var(--gold-bright)" stroke-width="2" stroke-dasharray="5 5" class="anim-dash-slow" />
+              <!-- Owner Daemon <-> 4 Local CLIs (stdio / ACP) -->
+              <path d="M128 158 V182" stroke="var(--mint-bright)" stroke-width="2" stroke-dasharray="4 4" class="anim-dash" />
+
+              <!-- Desktop node (inside owner machine) -->
+              <rect x="24" y="42" width="144" height="52" rx="11" class="svg-node svg-node-blue" />
+              <text x="96" y="64" text-anchor="middle" class="svg-node-title">{t(svgCopy.desktop, lang)}</text>
+              <text x="96" y="81" text-anchor="middle" class="svg-node-sub">{svgCopy.desktopSub}</text>
+
+              <!-- Owner Daemon node (inside owner machine) -->
+              <rect x="24" y="110" width="144" height="48" rx="11" class="svg-node svg-node-teal" />
+              <text x="96" y="131" text-anchor="middle" class="svg-node-title">{t(svgCopy.daemon, lang)}</text>
+              <text x="96" y="147" text-anchor="middle" class="svg-node-sub">{t(svgCopy.daemonSub, lang)}</text>
+
+              <!-- 4 Local CLIs node (inside owner machine) -->
+              <rect x="24" y="182" width="208" height="46" rx="11" class="svg-node svg-node-iris" />
+              <text x="128" y="202" text-anchor="middle" class="svg-node-title">{t(svgCopy.clis, lang)}</text>
+              <text x="128" y="218" text-anchor="middle" class="svg-node-sub">{svgCopy.clisSub}</text>
+
+              <!-- Hagency Server node (outside local boundary) -->
+              <rect x="274" y="42" width="136" height="58" rx="11" class="svg-node svg-node-amber" />
+              <text x="342" y="66" text-anchor="middle" class="svg-node-title">{t(svgCopy.server, lang)}</text>
+              <text x="342" y="84" text-anchor="middle" class="svg-node-sub">{t(svgCopy.serverSub, lang)}</text>
+
+              <!-- Edge Protocol Pills -->
+              <rect x="182" y="56" width="80" height="22" rx="11" class="svg-pill" />
+              <text x="222" y="70" text-anchor="middle" class="svg-pill-text">{svgCopy.edgeMatrix}</text>
+
+              <rect x="260" y="125" width="68" height="22" rx="11" class="svg-pill" />
+              <text x="294" y="139" text-anchor="middle" class="svg-pill-text-amber">{svgCopy.edgePoll}</text>
+
+              <rect x="90" y="161" width="76" height="18" rx="9" class="svg-pill" />
+              <text x="128" y="173" text-anchor="middle" class="svg-pill-text">{svgCopy.edgeStdio}</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

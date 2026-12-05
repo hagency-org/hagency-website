@@ -42,7 +42,7 @@ const nodes = [
   },
   {
     "id": "robrix2",
-    "name": "Codex · Claude · Octos",
+    "name": "Codex · Claude · Octos · Antigravity",
     "color": "teal",
     "icon": "fleet",
     "role": {
@@ -50,12 +50,12 @@ const nodes = [
       "zh-cn": "本地执行"
     },
     "desc": {
-      "en": "Your chosen runtime, profile and model endpoint.",
-      "zh-cn": "自行选择运行时、配置与模型入口。"
+      "en": "Auto-discovered local CLIs with zero key copying.",
+      "zh-cn": "自动发现本机 CLI，凭据零拷贝。"
     },
     "detail": {
-      "en": "Owner-controlled local credentials and supported tool policy.",
-      "zh-cn": "由所有者控制的本地凭据与支持的工具策略。"
+      "en": "Owner-controlled local sign-ins, isolated workspaces and supported tool policy.",
+      "zh-cn": "由所有者控制的本地登录态、隔离工作区与支持的工具策略。"
     }
   }
 ];
@@ -64,7 +64,7 @@ const nodes = [
   <div class="architecture-overline"><span class="status-dot"></span>{t(b('A CONNECTED SYSTEM, WITH YOU IN IT', '一个有你参与的互联系统'), lang)}</div>
   <div class="architecture-nodes">
     {nodes.map((node, i) => <>
-      {i > 0 && <div class="connection" aria-hidden="true"><span></span><span class="connection-label">{i === 1 ? 'Matrix' : 'Owner device'}</span><span></span></div>}
+      {i > 0 && <div class="connection" aria-hidden="true"><span></span><span class="connection-label">{i === 1 ? 'Matrix' : t(b('Owner device', '所有者设备'), lang)}</span><span></span></div>}
       <a class:list={['architecture-node', node.color]} href={url(lang, `projects/${node.id}`)}>
         <div class="node-orbit"><Icon name={node.icon} size={35} /><i></i><i></i></div>
         <span class="eyebrow">{t(node.role, lang)}</span><h3>{node.name}</h3><p>{t(node.desc, lang)}</p>

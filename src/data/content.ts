@@ -53,8 +53,8 @@ export const guides: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "Desktop rc.14 is available for macOS ARM64 and Windows x86-64. Choose your installer from Downloads and follow the corresponding release notes for setup and dependencies.",
-            "zh-cn": "Desktop rc.14 提供 macOS ARM64 与 Windows x86-64 安装包。在下载页选择对应版本，按版本说明完成配置并安装依赖。"
+            "en": "Desktop rc.22 is available for macOS ARM64 and Windows x86-64. Choose your installer from Downloads and follow the corresponding release notes for setup and dependencies.",
+            "zh-cn": "Desktop rc.22 提供 macOS ARM64 与 Windows x86-64 安装包。在下载页选择对应版本，按版本说明完成配置并安装依赖。"
           }
         ]
       }
@@ -84,11 +84,11 @@ export const guides: Article[] = [
         "paragraphs": [
           {
             "en": "Download the macOS ARM64 DMG or the Windows x86-64 installer. Each release includes checksums and build information.",
-            "zh-cn": "rc.14 包含 macOS ARM64 DMG、Windows x86-64 安装程序，以及校验和与构建清单；此版本没有列出 Linux、Intel macOS、Android 或 iOS 安装包。构建成功不等于已提供下载文件。"
+            "zh-cn": "rc.22 包含 macOS ARM64 DMG、Windows x86-64 安装程序，以及校验和与构建清单；此版本没有列出 Linux、Intel macOS、Android 或 iOS 安装包。构建成功不等于已提供下载文件。"
           },
           {
-            "en": "Desktop rc.14 includes local Codex discovery and browser sign-in improvements. Follow the prerequisites for your operating system and runtime.",
-            "zh-cn": "Desktop rc.14 包含本地 Codex 发现与浏览器登录改进，请按所用操作系统和运行时完成依赖配置。"
+            "en": "Desktop rc.22 adds unified cross-platform CLI auto-discovery and local account reuse for Codex, Claude Code, Octos and Antigravity (agy ACP v1), alongside inline pool-user search and macOS layout refinements.",
+            "zh-cn": "Desktop rc.22 新增 Codex、Claude Code、Octos 与 Antigravity（agy ACP v1）跨平台自动发现与已登录账号复用，并带来资源池内联搜人与 macOS 界面优化。"
           }
         ]
       },
@@ -127,8 +127,8 @@ export const guides: Article[] = [
       "zh-cn": "连接本地编程运行时"
     },
     "description": {
-      "en": "Connect a local Codex, Claude Code or Octos configuration to your Agent.",
-      "zh-cn": "为 Agent 连接本地 Codex、Claude Code 或 Octos 配置。"
+      "en": "Auto-discover and reuse your local Codex, Claude Code, Octos or Antigravity (agy) sign-in.",
+      "zh-cn": "自动发现并复用本机已登录的 Codex、Claude Code、Octos 或 Antigravity（agy）。"
     },
     "category": {
       "en": "CURRENT GUIDE",
@@ -142,8 +142,8 @@ export const guides: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "In the Agent’s model/runtime settings, select a supported local runtime. Codex and Claude Code can use supported existing local sign-ins. Octos uses the selected local profile, including its model and reasoning settings. Credentials stay with the provider app.",
-            "zh-cn": "在 Agent 的模型／运行时设置中选择受支持的本地运行时。Codex 与 Claude Code 可使用受支持的现有本地登录；Octos 使用选定的本地配置档及其模型、推理设置。凭据保留在提供方应用中。"
+            "en": "Desktop rc.22 automatically discovers signed-in Codex, Claude Code, Octos profiles and Antigravity (agy) across macOS, Linux and Windows—including Finder, Start Menu and background service launches—and reuses your local CLI credentials without copying keys. Explicit Disconnect stays isolated per owner profile.",
+            "zh-cn": "Desktop rc.22 会在 macOS、Linux 与 Windows（含访达、开始菜单与后台服务启动场景）自动发现本机已登录的 Codex、Claude Code、Octos 配置与 Antigravity（agy），直接复用本地 CLI 凭据且不复制密钥；手动断开则按所有者配置独立持久生效。"
           }
         ]
       },
@@ -271,8 +271,8 @@ export const guides: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "An Agent has a permanent owner. Desktop rc.14 keeps separate enrollment and runtime state for each account in background hosting. Device assignment controls where its work executes.",
-            "zh-cn": "Agent 拥有永久所有者。Desktop rc.14 在后台托管中为各账户保留独立注册与运行状态，由设备分配决定任务的执行位置。"
+            "en": "An Agent has a permanent owner. Desktop rc.22 keeps separate enrollment, Disconnect markers and runtime state for each account in background hosting. Device assignment controls where its work executes.",
+            "zh-cn": "Agent 拥有永久所有者。Desktop rc.22 在后台托管中为各账户保留独立注册、断开标记与运行状态，由设备分配决定任务的执行位置。"
           }
         ]
       },

@@ -19,8 +19,8 @@ export const components={
       "Pasion OAuth / PKCE"
     ],
     "boundary": {
-      "en": "Desktop rc.14 brings the conversation and owner controls together; tool execution follows the Agent’s permissions.",
-      "zh-cn": "Desktop rc.14 集中呈现对话与所有者控制，工具执行遵循 Agent 权限。"
+      "en": "Desktop rc.22 brings conversations, 4 auto-discovered runtimes and owner controls together; tool execution follows the Agent’s permissions.",
+      "zh-cn": "Desktop rc.22 集中呈现对话、4 大自动发现运行时与所有者控制，工具执行遵循 Agent 权限。"
     },
     "color": "blue"
   },
@@ -202,6 +202,28 @@ export const components={
     "boundary": {
       "en": "Each profile keeps its own model, endpoint and credentials.",
       "zh-cn": "各配置保留独立的模型、端点与凭据。"
+    },
+    "color": "teal"
+  },
+  "antigravity": {
+    "title": {
+      "en": "Antigravity (agy)",
+      "zh-cn": "Antigravity（agy）"
+    },
+    "layer": {
+      "en": "LOCAL RUNTIME",
+      "zh-cn": "本地运行时"
+    },
+    "body": {
+      "en": "ACP v1 client driving `agy acp --stdio --sandbox --disable-telemetry` with live model and reasoning-effort discovery for personal Agents and shared pools.",
+      "zh-cn": "ACP v1 客户端驱动 `agy acp --stdio --sandbox --disable-telemetry`，支持个人 Agent 与共享资源池的实时模型与推理档位发现。"
+    },
+    "interfaces": [
+      "ACP v1 / stdio · poll-v6"
+    ],
+    "boundary": {
+      "en": "Requires agy 1.5.16+. Credentials stay inside agy’s local keychain or ADC; shared pools negotiate poll-v6.",
+      "zh-cn": "需 agy 1.5.16+。凭据留在 agy 本地钥匙串或 ADC 中；共享池通过 poll-v6 协商。"
     },
     "color": "teal"
   },
@@ -516,6 +538,36 @@ export const connections:Connection[]=[
     "reverse": true
   },
   {
+    "id": "antigravity",
+    "from": "bridge",
+    "to": "antigravity",
+    "label": {
+      "en": "ACP v1",
+      "zh-cn": "ACP v1"
+    },
+    "protocol": "ACP v1 / stdio (--sandbox --disable-telemetry)",
+    "detail": {
+      "en": "Auto-discovers local agy CLI, reads live Gemini & Claude model catalogs, and bridges MCP room tools.",
+      "zh-cn": "自动发现本地 agy CLI，读取实时模型目录并桥接房间 MCP 工具。"
+    },
+    "reverse": true
+  },
+  {
+    "id": "model-antigravity",
+    "from": "antigravity",
+    "to": "provider",
+    "label": {
+      "en": "Inference",
+      "zh-cn": "推理"
+    },
+    "protocol": "Antigravity local credentials / ADC",
+    "detail": {
+      "en": "agy authenticates with its local keychain or ADC without copying secrets into Hagency.",
+      "zh-cn": "agy 使用本机钥匙串或 ADC 鉴权，不向 Hagency 复制任何密钥。"
+    },
+    "reverse": true
+  },
+  {
     "id": "decision",
     "from": "approval",
     "to": "bridge",
@@ -810,8 +862,8 @@ export const architectureViews:ArchitectureView[]=[
       "zh-cn": "编程 Agent 运行时"
     },
     "description": {
-      "en": "Codex, Claude and Octos have explicit native integrations. A protocol is not a promise of complete CLI parity.",
-      "zh-cn": "Codex、Claude、Octos 各有明确原生接入；协议不构成完整 CLI 对等承诺。"
+      "en": "Codex, Claude Code, Octos and Antigravity (agy) have native integrations with automatic local discovery. A protocol is not a promise of complete CLI parity.",
+      "zh-cn": "Codex、Claude Code、Octos 与 Antigravity（agy）均有原生接入并支持本地自动发现；协议不构成完整 CLI 对等承诺。"
     },
     "nodes": [
       {
@@ -836,22 +888,27 @@ export const architectureViews:ArchitectureView[]=[
       },
       {
         "id": "claude",
-        "x": 410,
+        "x": 310,
         "y": 245
       },
       {
         "id": "octos",
-        "x": 820,
+        "x": 620,
+        "y": 245
+      },
+      {
+        "id": "antigravity",
+        "x": 930,
         "y": 245
       },
       {
         "id": "workspace",
-        "x": 0,
+        "x": 150,
         "y": 490
       },
       {
         "id": "provider",
-        "x": 410,
+        "x": 620,
         "y": 490
       }
     ],
@@ -860,9 +917,11 @@ export const architectureViews:ArchitectureView[]=[
       "codex",
       "claude",
       "oup",
+      "antigravity",
       "model-codex",
       "model-claude",
       "model-octos",
+      "model-antigravity",
       "decision",
       "files"
     ],
