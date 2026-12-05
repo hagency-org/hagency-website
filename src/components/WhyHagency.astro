@@ -1,0 +1,38 @@
+---
+import { t, url, b, type Locale } from '@/data/site';
+import { contrastData } from '@/data/home-interactive';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+---
+<section class="sec border-top" id="why-hagency">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="eyebrow"><span class="status-dot"></span>{t(contrastData.eyebrow, lang)}</span>
+        <h2>{t(contrastData.title, lang)}</h2>
+        <p class="lede">{t(contrastData.lead, lang)}</p>
+      </div>
+      <a class="btn-outline btn-sm" href={url(lang, 'security')}>{t(b('Trust & security model', '信任与安全模型'), lang)} →</a>
+    </div>
+
+    <div class="contrast-grid">
+      {contrastData.columns.map((col) => (
+        <article class:list={['contrast-card', 'reveal', { 'is-featured': col.featured }]} data-spotlight>
+          <span class:list={['contrast-badge', { 'is-featured': col.featured }]}>{t(col.badge, lang)}</span>
+          <h3>{t(col.title, lang)}</h3>
+          <dl class="contrast-list">
+            {col.rows.map((row) => (
+              <div class:list={['contrast-row', row.ok ? 'is-ok' : 'is-no']}>
+                <dt>
+                  <span class="c-mark" aria-hidden="true">{row.ok ? '✓' : '×'}</span>
+                  <span>{t(row.k, lang)}</span>
+                </dt>
+                <dd>{t(row.v, lang)}</dd>
+              </div>
+            ))}
+          </dl>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

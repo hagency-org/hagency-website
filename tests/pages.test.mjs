@@ -93,7 +93,7 @@ test('GitHub Pages keeps locale search screenshots and architecture interactive'
     await page.waitForURL(origin + prefix + other + '/docs/approvals/');
     await page.goto(origin + prefix + lang + '/architecture/');
     await page.locator('[data-architecture-view=runtimes]').click();
-    await page.waitForFunction(() => document.querySelectorAll('.react-flow__node').length === 8);
+    await page.waitForFunction(() => document.querySelectorAll('.react-flow__node').length === 9);
     assert.equal(await page.locator('[data-architecture-view=runtimes]').getAttribute('aria-pressed'), 'true');
     await page.goto(origin + prefix + lang + '/media/');
     for (const link of await page.locator('a[download]').evaluateAll(nodes => nodes.map(node => node.href))) {

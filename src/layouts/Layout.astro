@@ -7,11 +7,13 @@ import ScreenshotViewer from '@/components/ScreenshotViewer.astro';
 import '@/styles/global.css';
 import '@/styles/matrix.css';
 import '@/styles/screenshots.css';
+import '@/styles/home-interactive.css';
 interface Props { lang: Locale; slug?: string; title: string; description: string; noindex?: boolean }
 const { lang, slug = '', title, description, noindex = false } = Astro.props;
 const other = lang === 'en' ? 'zh-cn' : 'en';
 const origin = Astro.site ?? new URL('http://localhost:4328');
 const production = origin.protocol === 'https:';
+const isHome = slug === '';
 const nav = [{slug:'capabilities',label:ui.capabilities},{slug:'compare',label:ui.compare},{slug:'architecture',label:ui.architecture},{slug:'docs',label:ui.docs},{slug:'community',label:ui.community}];
 const searchItems = [
   ...Object.entries(pageInfo).map(([route, value]) => ({ title: t(value.title, lang), description: t(value.description, lang), href: url(lang, route), type: t(b('Page', '页面'), lang) })),
@@ -25,7 +27,7 @@ const searchItems = [
   <head>
     <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{slug ? `${title} — Hagency` : `Hagency — ${title}`}</title><meta name="description" content={description} />
-    <meta name="theme-color" content="#0a0a0f" /><meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#060913" /><meta name="color-scheme" content="dark light" />
     {(!production || noindex) && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/svg+xml" href={asset("brand/hagency-mark.svg")} />
     <link rel="canonical" href={new URL(url(lang, slug), origin).href} />
@@ -37,19 +39,32 @@ const searchItems = [
     <meta property="og:url" content={new URL(url(lang, slug), origin).href} /><meta property="og:image" content={new URL(asset('images/hagency-social.png'), origin).href} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'zh_CN'} /><meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href={asset("fonts/GeistVF.woff2")} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={asset("fonts/GeistMonoVF.woff2")} as="font" type="font/woff2" crossorigin />
     <script is:inline>
       try { const selected = localStorage.getItem('hagency-theme'); document.documentElement.dataset.theme = selected === 'light' || selected === 'dark' ? selected : (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); } catch { document.documentElement.dataset.theme = 'dark'; }
     </script>
   </head>
-  <body>
+  <body class:list={{ 'has-night-hero': isHome }}>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a href="#main" class="skip-link">{t(ui.skip, lang)}</a>
     <header class="site-header">
-      <a class="brand" href={url(lang)} aria-label={t(b('Hagency home', 'Hagency 首页'), lang)}><Mark /><span>hagency<span class="brand-period">.</span></span></a>
+      <a class="brand" href={url(lang)} aria-label={t(b('Hagency home', 'Hagency 首页'), lang)}>
+        <Mark />
+        <span class="brand-wordmark">hagency<span class="brand-period">.</span></span>
+        <span class="brand-version">rc.22</span>
+      </a>
       <nav class="desktop-nav" aria-label={t(b('Main navigation', '主导航'), lang)}>
         <details class="project-menu"><summary>{t(ui.projects, lang)}<Icon name="down" size={13} /></summary><div class="project-dropdown">{projects.map(p => <a href={url(lang, `projects/${p.id}`)}><span class:list={['project-dot', p.color]}></span><span><strong>{p.name}</strong><small>{t(p.short, lang)}</small></span><Icon size={15} /></a>)}</div></details>
         {nav.map(item => <a class:list={{ current: slug.startsWith(item.slug) }} href={url(lang, item.slug)}>{t(item.label, lang)}</a>)}
       </nav>
-      <div class="header-actions"><button class="icon-button search-open" type="button" aria-label={t(ui.search, lang)}><Icon name="search" size={18} /></button><span class="header-divider"></span><a data-language-switch class="language-switch" href={url(other, slug)} lang={other === 'en' ? 'en' : 'zh-CN'} aria-label={t(ui.language, lang)}>{lang === 'en' ? '中文' : 'EN'}</a><button class="icon-button theme-toggle" type="button" aria-label={t(ui.theme, lang)}><Icon name="sun" size={18} class="theme-sun" /><Icon name="moon" size={18} class="theme-moon" /></button><a class="button button-small header-start" href={url(lang, 'get-started')}>{t(ui.start, lang)}<Icon size={14} /></a><button class="icon-button mobile-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label={t(ui.menu, lang)}><Icon name="menu" /></button></div>
+      <div class="header-actions">
+        <button class="icon-button search-open" type="button" aria-label={t(ui.search, lang)}><Icon name="search" size={18} /></button>
+        <span class="header-divider"></span>
+        <a data-language-switch class="language-switch" href={url(other, slug)} lang={other === 'en' ? 'en' : 'zh-CN'} aria-label={t(ui.language, lang)}>{lang === 'en' ? '中文' : 'EN'}</a>
+        <button class="icon-button theme-toggle" type="button" aria-label={t(ui.theme, lang)}><Icon name="sun" size={18} class="theme-sun" /><Icon name="moon" size={18} class="theme-moon" /></button>
+        <a class="button button-small header-start" href={url(lang, 'get-started')}>{t(ui.start, lang)}<Icon size={14} /></a>
+        <button class="icon-button mobile-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label={t(ui.menu, lang)}><Icon name="menu" /></button>
+      </div>
     </header>
     <nav id="mobile-nav" class="mobile-nav" hidden aria-label={t(b('Mobile navigation', '移动端导航'), lang)}>
       {projects.map(p => <a href={url(lang, `projects/${p.id}`)}>{p.name}<Icon size={16} /></a>)}
@@ -57,8 +72,8 @@ const searchItems = [
       <a href={url(lang, 'get-started')}>{t(ui.start, lang)}<Icon size={16} /></a>
     </nav>
     <main id="main"><slot /></main>
-    <section class="closing-cta"><div class="closing-orbit" aria-hidden="true"></div><div class="container"><span class="eyebrow">HAGENCY</span><h2>{t(ui.learnTogether, lang)}</h2><p>{t(ui.ctaBody, lang)}</p><div class="button-row"><a class="button" href={url(lang, 'get-started')}>{t(ui.start, lang)}<Icon size={17} /></a><a class="button button-quiet" href={url(lang, 'community')}>{t(b('Join the community', '加入社区'), lang)}<Icon size={17} /></a></div></div></section>
-    <footer class="site-footer container"><div class="footer-main"><div class="footer-brand"><a class="brand" href={url(lang)}><Mark /><span>hagency<span class="brand-period">.</span></span></a><p>{t(ui.footer, lang)}</p></div><div><span class="eyebrow">{t(ui.projects, lang)}</span>{projects.map(p => <a href={url(lang, `projects/${p.id}`)}>{p.name}</a>)}</div><div><span class="eyebrow">{t(ui.resources, lang)}</span>{[['architecture', ui.architecture], ['matrix', ui.matrix], ['docs', ui.docs], ['downloads', ui.downloads], ['security', ui.security], ['updates', ui.updates]].map(([path, label]) => <a href={url(lang, path as string)}>{t(label as typeof ui.docs, lang)}</a>)}</div><div><span class="eyebrow">{t(ui.ecosystemLabel, lang)}</span>{[['community', ui.community], ['roadmap', ui.roadmap], ['about', ui.about], ['media', ui.media]].map(([path, label]) => <a href={url(lang, path as string)}>{t(label as typeof ui.docs, lang)}</a>)}</div></div><div class="footer-bottom"><p>{t(ui.footerNote, lang)}</p><a href={repos.hagency} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" size={12} /></a></div></footer>
+    <section class="closing-cta night-band nb-closing"><div class="dotgrid" aria-hidden="true"></div><div class="closing-orbit" aria-hidden="true"></div><div class="container"><span class="eyebrow"><span class="status-dot"></span>HAGENCY · OPEN SOURCE</span><h2>{t(ui.learnTogether, lang)}</h2><p>{t(ui.ctaBody, lang)}</p><div class="button-row"><a class="btn-lum" href={url(lang, 'get-started')}>{t(ui.start, lang)}<Icon size={17} /></a><a class="btn-ghost-night" href={url(lang, 'community')}>{t(b('Join the community', '加入社区'), lang)}<Icon size={17} /></a></div></div></section>
+    <footer class="site-footer container"><div class="footer-main"><div class="footer-brand"><a class="brand" href={url(lang)}><Mark /><span class="brand-wordmark">hagency<span class="brand-period">.</span></span></a><p>{t(ui.footer, lang)}</p></div><div><span class="eyebrow">{t(ui.projects, lang)}</span>{projects.map(p => <a href={url(lang, `projects/${p.id}`)}>{p.name}</a>)}</div><div><span class="eyebrow">{t(ui.resources, lang)}</span>{[['architecture', ui.architecture], ['matrix', ui.matrix], ['docs', ui.docs], ['downloads', ui.downloads], ['security', ui.security], ['updates', ui.updates]].map(([path, label]) => <a href={url(lang, path as string)}>{t(label as typeof ui.docs, lang)}</a>)}</div><div><span class="eyebrow">{t(ui.ecosystemLabel, lang)}</span>{[['community', ui.community], ['roadmap', ui.roadmap], ['about', ui.about], ['media', ui.media]].map(([path, label]) => <a href={url(lang, path as string)}>{t(label as typeof ui.docs, lang)}</a>)}</div></div><div class="footer-bottom"><p>{t(ui.footerNote, lang)}</p><a href={repos.hagency} target="_blank" rel="noopener noreferrer">GitHub <Icon name="external" size={12} /></a></div></footer>
     <dialog class="search-dialog" aria-labelledby="search-title" data-search-index={JSON.stringify(searchItems)} data-empty={t(ui.noResults, lang)}>
       <div class="search-dialog-top"><h2 id="search-title">{t(ui.search, lang)}</h2><button class="icon-button search-close" type="button" aria-label={t(ui.close, lang)}><Icon name="close" /></button></div>
       <label class="search-input-wrap"><Icon name="search" size={20} /><span class="sr-only">{t(ui.search, lang)}</span><input type="search" placeholder={t(ui.searchPlaceholder, lang)} autocomplete="off" /></label>

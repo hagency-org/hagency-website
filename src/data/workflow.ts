@@ -64,8 +64,8 @@ export const steps = [
       "zh-cn": "选择本地运行时"
     },
     "description": {
-      "en": "Select Codex, Claude or an actual installed Octos profile.",
-      "zh-cn": "选择 Codex、Claude 或实际安装的 Octos 配置。"
+      "en": "Auto-discover signed-in Codex, Claude Code, Octos profiles or Antigravity (agy) on your machine.",
+      "zh-cn": "自动发现本机已登录的 Codex、Claude Code、Octos 配置或 Antigravity（agy）。"
     },
     "status": {
       "en": "Runtime selected",

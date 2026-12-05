@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-19",
+  "updatedAt": "2026-12-04",
   "pins": {
     "desktop": {
       "repository": "hagency-org/hagency-desktop",
@@ -372,8 +372,8 @@
         "zh-cn": "编程 Agent 接入"
       },
       "desktop": {
-        "en": "Native integrations for Codex, Claude Code and Octos.",
-        "zh-cn": "原生接入 Codex、Claude Code 与 Octos。"
+        "en": "Native integrations with cross-platform auto-discovery for Codex, Claude Code, Octos and Antigravity (agy ACP v1).",
+        "zh-cn": "原生接入并跨平台自动发现 Codex、Claude Code、Octos 与 Antigravity（agy ACP v1）。"
       },
       "server": {
         "en": "Routes work to a qualified local executor.",
@@ -384,8 +384,8 @@
         "zh-cn": "桌面 harness 接入 Claude Code、Codex、Goose 与 Pi。"
       },
       "boundary": {
-        "en": "Connect Codex, Claude Code or Octos through Desktop and select a local model profile.",
-        "zh-cn": "通过 Desktop 连接 Codex、Claude Code 或 Octos，并选择本地模型配置。"
+        "en": "Desktop auto-discovers signed-in Codex, Claude Code, Octos or Antigravity CLIs and keeps per-profile Disconnect isolated.",
+        "zh-cn": "Desktop 自动发现本机已登录的 Codex、Claude Code、Octos 或 Antigravity CLI，并保持按账户独立的断开隔离。"
       },
       "guide": "run-hagency",
       "category": "runtimes",
@@ -820,8 +820,8 @@
         "zh-cn": "多个所有者账户"
       },
       "desktop": {
-        "en": "Desktop rc.14 provides separate owner-daemon enrollment and runtime state for each account.",
-        "zh-cn": "Desktop rc.14 为各账户提供独立的所有者守护进程注册与运行状态。"
+        "en": "Desktop rc.22 provides separate owner-daemon enrollment, per-profile Disconnect markers and runtime state for each account.",
+        "zh-cn": "Desktop rc.22 为各账户提供独立的所有者守护进程注册、断开标记与运行状态。"
       },
       "server": {
         "en": "Each owner/account has separate authority.",
@@ -948,8 +948,8 @@
         "zh-cn": "已发布 Desktop 安装包"
       },
       "desktop": {
-        "en": "rc.14 installers for macOS ARM64 and Windows x86-64.",
-        "zh-cn": "rc.14 提供 macOS ARM64 与 Windows x86-64 安装包。"
+        "en": "rc.22 installers for macOS ARM64 and Windows x86-64.",
+        "zh-cn": "rc.22 提供 macOS ARM64 与 Windows x86-64 安装包。"
       },
       "server": {
         "en": "No standalone release binary; source and CI containers.",
@@ -980,8 +980,8 @@
         "zh-cn": "移动端可用性"
       },
       "desktop": {
-        "en": "No Android or iOS installer in rc.14.",
-        "zh-cn": "rc.14 没有 Android 或 iOS 安装包。"
+        "en": "No Android or iOS installer in rc.22.",
+        "zh-cn": "rc.22 没有 Android 或 iOS 安装包。"
       },
       "server": {
         "en": "Browser-based server administration.",

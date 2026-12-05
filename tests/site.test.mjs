@@ -325,7 +325,7 @@ test('screenshot load failures show a localized recovery link',async()=>{
 });
 
 test('architecture diagram switches views and inspects connections in both languages',async()=>{
-  const expected={overview:9,registration:6,messages:9,runtimes:8};
+  const expected={overview:9,registration:6,messages:9,runtimes:9};
   for(const lang of ['en','zh-cn'])await withPage(async page=>{
     const requests=[];page.on('request',r=>requests.push({url:r.url(),method:r.method()}));
     await go(page,`/${lang}/architecture/#map`);
@@ -403,7 +403,7 @@ test('architecture text explains all connections without JavaScript',async()=>{
   for(const lang of ['en','zh-cn'])await withPage(async page=>{
     await go(page,`/${lang}/architecture/`);
     assert.equal(await page.locator('#registration .architecture-steps li').count(),4);
-    assert.equal(await page.locator('#runtimes .architecture-runtime-card').count(),3);
+    assert.equal(await page.locator('#runtimes .architecture-runtime-card').count(),4);
     assert.equal(await page.locator('#connections details').count(),4);
     await page.locator('#connections details').last().locator('summary').click();
     assert.match(await page.locator('#connections details').last().innerText(),/Octos Unified Protocol/);
@@ -422,7 +422,7 @@ test('architecture text survives a failed island request',async()=>{
     await go(page,'/zh-cn/architecture/');
     assert.ok(blocked>0,'The actual architecture island was blocked');
     assert.equal(await page.locator('#registration .architecture-steps li').count(),4);
-    assert.equal(await page.locator('#runtimes .architecture-runtime-card').count(),3);
+    assert.equal(await page.locator('#runtimes .architecture-runtime-card').count(),4);
     assert.equal(await page.locator('#connections h2').isVisible(),true);
     assert.equal(await page.locator('.architecture-fallback').isVisible(),true);
     await page.locator('.architecture-fallback a').click();

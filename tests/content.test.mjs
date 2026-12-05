@@ -15,7 +15,7 @@ test('internal audit keeps its bilingual records and immutable evidence',()=>{
 
 test('Desktop availability reflects actual prerelease assets rather than old Robrix packages',()=>{
  const desktop=releases.releases.find(r=>r.id==='robrix2');
- assert.equal(desktop.tag,'v0.5.0-rc.14');assert.equal(desktop.prerelease,true);
+ assert.equal(desktop.tag,'v0.5.0-rc.22');assert.equal(desktop.prerelease,true);
  assert.deepEqual(desktop.assets.map(a=>[a.platform,a.arch]).sort(),[['macos','ARM64'],['windows','x86-64']]);
  for(const a of desktop.assets){assert.ok(a.url.startsWith('https://github.com/hagency-org/hagency-desktop/releases/download/'));assert.match(a.digest,/^sha256:[a-f0-9]{64}$/);}
  const server=releases.releases.find(r=>r.id==='hagency');assert.equal(server.assets.length,0);
