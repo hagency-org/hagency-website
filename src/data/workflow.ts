@@ -60,28 +60,28 @@ export const steps = [
   {
     "project": "Hagency Desktop",
     "title": {
-      "en": "Choose a local runtime",
-      "zh-cn": "选择本地运行时"
+      "en": "Auto-discover your local runtime",
+      "zh-cn": "自动发现本地运行时"
     },
     "description": {
-      "en": "Auto-discover signed-in Codex, Claude Code, Octos profiles or Antigravity (agy) on your machine.",
-      "zh-cn": "自动发现本机已登录的 Codex、Claude Code、Octos 配置或 Antigravity（agy）。"
+      "en": "Desktop automatically locates signed-in Codex, Claude Code, Octos profiles or Antigravity (agy) on your machine and reuses local credentials.",
+      "zh-cn": "Desktop 自动发现本机已登录的 Codex、Claude Code、Octos 配置或 Antigravity（agy），直接复用本地凭据。"
     },
     "status": {
-      "en": "Runtime selected",
-      "zh-cn": "已选择运行时"
+      "en": "Sign-in reused locally",
+      "zh-cn": "已复用本机登录态"
     },
     "actor": {
       "en": "Owner",
       "zh-cn": "所有者"
     },
     "message": {
-      "en": "Use my selected profile and workspace.",
-      "zh-cn": "使用我选定的配置与工作区。"
+      "en": "Use my auto-discovered CLI profile and workspace.",
+      "zh-cn": "使用自动发现的本地 CLI 配置与工作区。"
     },
     "detail": {
-      "en": "Local credentials · selected model",
-      "zh-cn": "本地凭据 · 所选模型"
+      "en": "Zero key copy · 3-state custody",
+      "zh-cn": "零密钥拷贝 · 三态连接托管"
     },
     "guide": "run-hagency",
     "icon": "fleet"
@@ -209,8 +209,8 @@ export const steps = [
       "zh-cn": "继续、停止或共享"
     },
     "description": {
-      "en": "Continue in the same context, stop new work, or request a separately approved pool Agent.",
-      "zh-cn": "在相同上下文继续，停止新工作，或另行申请需审核的资源池 Agent。"
+      "en": "Continue in the same context, disconnect per profile, or share capacity via an owner-approved resource pool with inline collaborator search.",
+      "zh-cn": "在相同上下文继续，按账号显式断开，或通过内联搜人开放所有者审批的资源池共享算力。"
     },
     "status": {
       "en": "Your next decision",

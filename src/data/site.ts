@@ -276,21 +276,21 @@ export const home = {
     "zh-cn": "你的 Agent，你的对话，由你决定。"
   },
   "description": {
-    "en": "Bring Codex, Claude Code, Octos and Antigravity into Matrix conversations. Auto-discover your signed-in local CLIs, set permissions and token limits, and keep progress and results beside the people doing the work.",
-    "zh-cn": "让 Codex、Claude Code、Octos 与 Antigravity 进入 Matrix 对话。自动发现本机已登录 CLI，设定权限与 token 限额，让进展和成果留在团队正在协作的地方。"
+    "en": "Bring Codex, Claude Code, Octos and Antigravity into Matrix conversations. Auto-discover your signed-in local CLIs without copying API keys, share approved quota pools, and keep progress and results beside the people doing the work.",
+    "zh-cn": "让 Codex、Claude Code、Octos 与 Antigravity 直接进入 Matrix 对话。自动发现本机已登录 CLI 并复用登录态，无需拷贝密钥即可共享审批算力池，让进展与成果留在团队协作的现场。"
   },
   "values": [
     {
-      "en": "Local execution",
-      "zh-cn": "本地执行"
+      "en": "Auto-discovered local CLIs",
+      "zh-cn": "自动发现本机 CLI"
     },
     {
-      "en": "Matrix interoperability",
-      "zh-cn": "Matrix 互通"
+      "en": "Zero credential copying",
+      "zh-cn": "零密钥拷贝"
     },
     {
-      "en": "Explicit permissions",
-      "zh-cn": "明确授权"
+      "en": "Matrix E2EE & federation",
+      "zh-cn": "Matrix 端到端加密与联邦"
     }
   ],
   "scroll": {
@@ -306,12 +306,12 @@ export const home = {
     "zh-cn": "原生协作空间，\n可自主托管的服务器。"
   },
   "introBody": {
-    "en": "Desktop provides chat, Projects, Agents and the local owner daemon. Server combines Palpo, Pasion sign-in and Agent management in one Rust process. You do not install a separate Fleet or legacy companion console.",
-    "zh-cn": "Desktop 提供聊天、Projects、Agents 和本地 owner daemon。Server 在一个 Rust 进程中集成 Palpo、Pasion 登录与 Agent 管理，不再需要独立 Fleet 或旧版配套控制台。"
+    "en": "Desktop provides chat, Projects, Agents and the local owner daemon—automatically discovering signed-in Codex, Claude Code, Octos and Antigravity CLIs even when launched from Finder, Dock or Start Menu. Server integrates Palpo, Pasion OAuth/PKCE and Agent management in one Rust process.",
+    "zh-cn": "Desktop 原生集成聊天、Projects、Agents 与本地守护进程，即便从访达、程序坞或开始菜单启动，也能自动发现本机已登录的 Codex、Claude Code、Octos 与 Antigravity 并直接复用登录态。Server 在单个 Rust 进程中集成 Palpo、Pasion 与 Agent 管理。"
   },
   "projectsLabel": {
-    "en": "04 / THE OPEN ECOSYSTEM",
-    "zh-cn": "04 / 开源项目生态"
+    "en": "02 / MEET THE PROJECTS",
+    "zh-cn": "02 / 认识项目"
   },
   "workflowLabel": {
     "en": "03 / FROM CONVERSATION TO RESULT",
@@ -322,8 +322,8 @@ export const home = {
     "zh-cn": "让工作，在对话中发生。"
   },
   "workflowBody": {
-    "en": "Create a personal Agent, connect a local runtime, and start in its private chat. Bind a team Room when you need one. Resource-pool requests follow a separate owner-approved flow.",
-    "zh-cn": "创建个人 Agent、连接本地运行时，从它的私聊开始；需要团队协作时再绑定房间。共享资源池采用另一条由资源所有者批准的流程。"
+    "en": "Sign in once, let Hagency auto-discover your local coding CLIs, and start in a private Agent chat. Bind a team Room or open an owner-approved Resource Pool with inline collaborator search whenever you are ready to share capacity.",
+    "zh-cn": "登录一次即可自动发现本机已登录的编程 CLI，从私密 Agent 对话直接开工；需要团队协作时，再按需绑定房间，或通过内联搜人开放所有者审批的资源池。"
   },
   "principlesLabel": {
     "en": "04 / PEOPLE AT THE CENTER",
@@ -336,34 +336,34 @@ export const home = {
   "principles": [
     {
       "title": {
-        "en": "Know what is available",
-        "zh-cn": "明确可用范围"
+        "en": "Reuse local sign-ins, never copy keys",
+        "zh-cn": "复用本机登录态，永不拷贝密钥"
       },
       "body": {
-        "en": "Choose the right runtime, understand its permissions and follow a clear path from setup to collaboration.",
-        "zh-cn": "选择适合的运行时，了解权限设置，从配置到协作都有明确步骤。"
+        "en": "Auto-discover signed-in Codex, Claude Code, Octos and Antigravity CLIs right on your machine. Credentials stay in your local vault, and explicit per-profile Disconnect keeps accounts isolated.",
+        "zh-cn": "自动发现本机已登录的 Codex、Claude Code、Octos 与 Antigravity，直接复用原有登录态。凭据始终留在本地，按账户独立的显式断开机制确保多账号绝不串号。"
       },
       "icon": "eye"
     },
     {
       "title": {
-        "en": "Grant a specific operation",
-        "zh-cn": "只批准具体操作"
+        "en": "Scoped approvals & sandboxed pools",
+        "zh-cn": "精确审批边界与沙箱资源池"
       },
       "body": {
-        "en": "Room membership, a resource request and permission to run a tool are separate decisions. Follow the operation and scope shown in the approval.",
-        "zh-cn": "房间成员资格、资源申请和工具执行权限是不同的决定。请按审批卡片的操作与范围授权。"
+        "en": "Room membership, shared pool leases and shell-tool approvals are separate decisions. Pooled Claude runs execute inside isolated containers without inheriting owner hooks, and usage settles on a postpaid ledger.",
+        "zh-cn": "房间成员、共享资源池租约与工具执行审批彼此独立。池化 Claude 任务在隔离容器中运行且不继承宿主钩子，用量按本地后付费账本透明对账。"
       },
       "icon": "shield"
     },
     {
       "title": {
-        "en": "Understand where data goes",
-        "zh-cn": "看清数据去向"
+        "en": "Open Matrix rooms, transparent boundaries",
+        "zh-cn": "开放 Matrix 房间，边界清晰可见"
       },
       "body": {
-        "en": "Encrypted content is decrypted by participating devices, including the Agent executor. A resource host and the selected model provider can see the work they process.",
-        "zh-cn": "加密内容由参与设备解密，包括 Agent 执行设备。资源主机与所选模型提供方可看到它们处理的内容。"
+        "en": "Built on open Matrix E2EE, Spaces and federation. Encrypted room content is decrypted only by participating devices, and you always know which host and model provider processes each task.",
+        "zh-cn": "基于开放的 Matrix 端到端加密、Space 与跨服联邦。加密内容仅由参与设备解密，哪台执行主机、哪个模型提供方参与任务始终清晰透明。"
       },
       "icon": "network"
     }
@@ -377,8 +377,8 @@ export const home = {
     "zh-cn": "找到属于你的开始。"
   },
   "updatesLabel": {
-    "en": "07 / IN THE OPEN",
-    "zh-cn": "07 / 开放进行时"
+    "en": "06 / IN THE OPEN",
+    "zh-cn": "06 / 开放进行时"
   },
   "updatesTitle": {
     "en": "Ideas, progress, and what’s next.",
@@ -429,12 +429,12 @@ export const projects: Project[] = [
       },
       {
         "title": {
-          "en": "Use the real local catalog",
-          "zh-cn": "使用真实本地模型目录"
+          "en": "Auto-discover & reuse local sign-ins",
+          "zh-cn": "自动发现并复用本机登录态"
         },
         "body": {
-          "en": "Choose a provider-supported model and reasoning setting. Octos selections come from local profiles; profiles with the same model remain separate. Runtime capabilities differ.",
-          "zh-cn": "选择提供方支持的模型和推理设置。Octos 选项来自本地配置档，同模型的不同配置保持独立；各运行时能力并不完全相同。"
+          "en": "Locates installed Codex, Claude Code, Octos profiles and Antigravity (agy ACP v1) across macOS, Linux and Windows without copying credentials, while honoring per-profile Disconnect.",
+          "zh-cn": "跨 macOS、Linux 与 Windows 自动发现本机已安装的 Codex、Claude Code、Octos 配置与 Antigravity（agy ACP v1）并直接复用登录态，同时尊重按账户独立的断开设置。"
         }
       },
       {
@@ -629,8 +629,8 @@ export const paths = [
       "zh-cn": "使用 Agent"
     },
     "description": {
-      "en": "Download Desktop, sign in to a compatible server, then create your first personal Agent.",
-      "zh-cn": "下载 Desktop，登录兼容服务器，再创建第一个个人 Agent。"
+      "en": "Download Desktop v0.5.0-rc.22, sign in to a compatible server, and let it auto-discover your local Codex, Claude, Octos or Antigravity CLI.",
+      "zh-cn": "下载 Desktop v0.5.0-rc.22 并登录兼容服务器，自动发现本机已登录的 Codex、Claude、Octos 或 Antigravity，立刻创建个人 Agent。"
     },
     "href": "docs/install-robrix2",
     "label": {
@@ -646,8 +646,8 @@ export const paths = [
       "zh-cn": "共享经批准的容量"
     },
     "description": {
-      "en": "Connect a local runtime, define what you offer and review resource-pool requests as the owner.",
-      "zh-cn": "连接本地运行时，明确可提供的资源，并以所有者身份审阅资源池申请。"
+      "en": "Publish eligible local capacity, add collaborators via inline search, set token ceilings and keep credentials sealed on your machine.",
+      "zh-cn": "发布本机可用容量，通过内联搜人添加协作者并设定 token 上限，凭据始终不离本机。"
     },
     "href": "docs/resource-pools",
     "label": {
@@ -677,12 +677,22 @@ export const paths = [
 export const faqs = [
   {
     "title": {
+      "en": "Do I need to copy API keys or configure PATH for local CLIs?",
+      "zh-cn": "接入 Codex、Claude、Octos 或 Antigravity 需要复制密钥或手动配 PATH 吗？"
+    },
+    "body": {
+      "en": "No. Desktop v0.5.0-rc.22 automatically discovers installed Codex, Claude Code, Octos and Antigravity (agy) CLIs across macOS, Linux and Windows—including Finder, Dock, Start Menu and background daemon launches—and directly reuses your existing local CLI sign-ins. Explicit Disconnect stays persisted per owner account.",
+      "zh-cn": "不需要。Desktop v0.5.0-rc.22 会在 macOS、Linux 与 Windows（含访达、程序坞、开始菜单及后台守护进程启动场景）自动发现已安装的 Codex、Claude Code、Octos 与 Antigravity（agy），直接复用现有本地登录态，无需拷贝任何 API Key；手动断开也按所有者账户独立持久化隔离。"
+    }
+  },
+  {
+    "title": {
       "en": "Do I install three applications?",
       "zh-cn": "需要安装三个应用吗？"
     },
     "body": {
-      "en": "A member installs Desktop and connects to a compatible Hagency Server. The operator hosts Server, which already integrates Palpo and Pasion. A local coding CLI is needed on the computer that executes the Agent.",
-      "zh-cn": "成员安装 Desktop 并连接兼容的 Hagency Server；运维者托管已经集成 Palpo 与 Pasion 的 Server。实际执行 Agent 的电脑还需要本地编程 CLI。"
+      "en": "A member installs Desktop and connects to a compatible Hagency Server. The operator hosts Server, which already integrates Palpo and Pasion in one Rust process. A local coding CLI is needed only on the computer that executes the Agent.",
+      "zh-cn": "成员只需安装 Desktop 并连接兼容的 Hagency Server；运维者部署单个 Rust 进程的 Server，内部已集成 Palpo 与 Pasion。只有实际执行 Agent 的电脑才需要安装本地编程 CLI。"
     }
   },
   {
