@@ -379,8 +379,8 @@ export const guides: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "A resource owner publishes eligible capacity and reviews their own requests. Approval creates the Agent and its grant; rejection has a visible reason. Existing local runtime profiles and the executor must qualify before work begins.",
-            "zh-cn": "资源所有者发布符合条件的容量，并审阅归属自己的申请。批准后创建 Agent 及授权，拒绝则保留可见原因；本地运行时配置与执行器通过资格检查后才能开始工作。"
+            "en": "A resource owner publishes eligible capacity, adds verified teammates via inline search right below the cursor, and reviews incoming requests. Approval creates the Agent and its grant; rejection keeps a visible reason. Pooled Claude runs execute inside isolated containers, and local credentials never leave the owner machine.",
+            "zh-cn": "资源所有者发布符合条件的容量，可在输入框光标下方直接内联搜索并添加经验证的协作者，同时审阅外部申请。批准后创建 Agent 及授权，拒绝则保留可见原因；池化 Claude 任务在隔离容器中运行，本地凭据始终不离所有者电脑。"
           }
         ]
       },
@@ -640,14 +640,14 @@ export const articles: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "Use Hagency Desktop to chat, manage Agents and connect local coding runtimes. Hagency Server combines Palpo Matrix, Pasion sign-in and Agent management in one Rust service.",
-            "zh-cn": "通过 Hagency Desktop 聊天、管理 Agent 并接入本地编程运行时。Hagency Server 在一个 Rust 服务中集成 Palpo Matrix、Pasion 登录与 Agent 管理。"
+            "en": "Use Hagency Desktop v0.5.0-rc.22 to chat, manage Agents and auto-discover signed-in Codex, Claude Code, Octos and Antigravity (agy) CLIs without copying API keys. Hagency Server combines Palpo Matrix, Pasion sign-in and Agent management in one Rust service.",
+            "zh-cn": "通过 Hagency Desktop v0.5.0-rc.22 聊天、管理 Agent，并自动发现本机已登录的 Codex、Claude Code、Octos 与 Antigravity（agy），无需拷贝密钥。Hagency Server 在单个 Rust 服务中集成 Palpo Matrix、Pasion 登录与 Agent 管理。"
           }
         ]
       }
     ],
     "source": "https://github.com/hagency-org/hagency-desktop",
-    "date": "2026-11-19"
+    "date": "2026-12-04"
   },
   {
     "slug": "conversation-to-result",
@@ -690,7 +690,7 @@ export const articles: Article[] = [
       }
     ],
     "source": "https://github.com/hagency-org/hagency-desktop/blob/main/docs/agent-chat.md",
-    "date": "2026-11-19"
+    "date": "2026-12-04"
   },
   {
     "slug": "why-matrix",
@@ -721,7 +721,7 @@ export const articles: Article[] = [
       }
     ],
     "source": "https://spec.matrix.org/latest/",
-    "date": "2026-11-19"
+    "date": "2026-12-04"
   }
 ];
 
