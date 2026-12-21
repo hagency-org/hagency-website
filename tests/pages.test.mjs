@@ -76,6 +76,20 @@ test('GitHub Pages serves localized routes and assets under its base path', asyn
     if (!process.env.PUBLISHED_SITE) assert.equal((await fetch(origin + outside)).status, 404);
   });
 });
+test('GitHub Pages serves Matrix well-known delegation for hagency.org', async () => {
+  const clientRes = await fetch(origin + prefix + '.well-known/matrix/client');
+  assert.equal(clientRes.status, 200);
+  const client = await clientRes.json();
+  assert.equal(client['m.homeserver']?.base_url, 'https://client.hagency.org/');
+  assert.equal(client['m.authentication']?.issuer, 'https://client.hagency.org/auth/');
+  assert.equal(client['m.authentication']?.account, 'https://client.hagency.org/auth/settings');
+  assert.equal(client['org.matrix.msc2965.authentication']?.issuer, 'https://client.hagency.org/auth/');
+
+  const serverRes = await fetch(origin + prefix + '.well-known/matrix/server');
+  assert.equal(serverRes.status, 200);
+  const serverDoc = await serverRes.json();
+  assert.equal(serverDoc['m.server'], 'client.hagency.org:443');
+});
 test('GitHub Pages keeps locale search screenshots and architecture interactive', async () => {
   for (const lang of ['en', 'zh-cn']) await withPage(async page => {
     await page.goto(origin + prefix + lang + '/projects/robrix2/');

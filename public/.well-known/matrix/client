@@ -1,0 +1,13 @@
+{
+  "m.homeserver": {
+    "base_url": "https://client.hagency.org/"
+  },
+  "m.authentication": {
+    "issuer": "https://client.hagency.org/auth/",
+    "account": "https://client.hagency.org/auth/settings"
+  },
+  "org.matrix.msc2965.authentication": {
+    "issuer": "https://client.hagency.org/auth/",
+    "account": "https://client.hagency.org/auth/settings"
+  }
+}
