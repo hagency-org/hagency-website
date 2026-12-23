@@ -820,8 +820,8 @@
         "zh-cn": "多个所有者账户"
       },
       "desktop": {
-        "en": "Desktop rc.22 provides separate owner-daemon enrollment, per-profile Disconnect markers and runtime state for each account.",
-        "zh-cn": "Desktop rc.22 为各账户提供独立的所有者守护进程注册、断开标记与运行状态。"
+        "en": "Hagency Desktop provides separate owner-daemon enrollment, per-profile Disconnect markers and runtime state for each account.",
+        "zh-cn": "Hagency Desktop 为各账户提供独立的所有者守护进程注册、断开标记与运行状态。"
       },
       "server": {
         "en": "Each owner/account has separate authority.",
@@ -948,8 +948,8 @@
         "zh-cn": "已发布 Desktop 安装包"
       },
       "desktop": {
-        "en": "rc.22 installers for macOS ARM64 and Windows x86-64.",
-        "zh-cn": "rc.22 提供 macOS ARM64 与 Windows x86-64 安装包。"
+        "en": "Direct installers for macOS ARM64 and Windows x86-64.",
+        "zh-cn": "直接提供 macOS ARM64 与 Windows x86-64 安装包。"
       },
       "server": {
         "en": "No standalone release binary; source and CI containers.",
@@ -980,8 +980,8 @@
         "zh-cn": "移动端可用性"
       },
       "desktop": {
-        "en": "No Android or iOS installer in rc.22.",
-        "zh-cn": "rc.22 没有 Android 或 iOS 安装包。"
+        "en": "No published Android or iOS installer in current Desktop releases.",
+        "zh-cn": "当前 Desktop 发布版本暂未提供 Android 或 iOS 安装包。"
       },
       "server": {
         "en": "Browser-based server administration.",

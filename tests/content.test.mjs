@@ -13,14 +13,15 @@ test('internal audit keeps its bilingual records and immutable evidence',()=>{
  }
 });
 
-test('Desktop availability reflects actual prerelease assets rather than old Robrix packages',()=>{
+test('Desktop availability reflects actual release assets rather than old Robrix packages',()=>{
  const desktop=releases.releases.find(r=>r.id==='robrix2');
- assert.equal(desktop.tag,'v0.5.0-rc.22');assert.equal(desktop.prerelease,true);
- assert.deepEqual(desktop.assets.map(a=>[a.platform,a.arch]).sort(),[['macos','ARM64'],['windows','x86-64']]);
- for(const a of desktop.assets){assert.ok(a.url.startsWith('https://github.com/hagency-org/hagency-desktop/releases/download/'));assert.match(a.digest,/^sha256:[a-f0-9]{64}$/);}
+ assert.match(desktop.tag,/^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);assert.equal(typeof desktop.prerelease,'boolean');
+ const pairs=desktop.assets.map(a=>`${a.platform}-${a.arch}`);
+ assert.ok(pairs.includes('macos-ARM64'));assert.ok(pairs.includes('windows-x86-64'));
+ for(const a of desktop.assets){assert.ok(a.url.startsWith(`https://github.com/hagency-org/hagency-desktop/releases/download/${desktop.tag}/`));assert.match(a.digest,/^sha256:[a-f0-9]{64}$/);}
  const server=releases.releases.find(r=>r.id==='hagency');assert.equal(server.assets.length,0);
  assert.ok(server.source.startsWith('https://github.com/hagency-org/hagency-server/'));
- assert.equal(releases.releases.find(r=>r.id==='palpo').tag,'v0.6.0');
+ assert.match(releases.releases.find(r=>r.id==='palpo').tag,/^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/);
 });
 
 test('partial reports, third-party clients and competitor strengths remain disclosed',()=>{

@@ -1,0 +1,100 @@
+name: Sync releases and deploy website
+
+on:
+  repository_dispatch:
+    types: [hagency-desktop-release, release-published]
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Force refresh verifiedAt and redeploy even if release tags/assets are unchanged'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-refs/heads/main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      updated: ${{ steps.check.outputs.updated }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Refresh release manifest from GitHub Releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_SYNC: ${{ inputs.force == true && 'true' || 'false' }}
+        run: |
+          if [[ "$FORCE_SYNC" == "true" ]]; then
+            node scripts/update-releases.mjs --force
+          else
+            node scripts/update-releases.mjs
+          fi
+      - name: Check whether releases changed
+        id: check
+        run: |
+          if git diff --quiet -- src/data/releases.json; then
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            echo "No release manifest changes detected."
+          else
+            echo "updated=true" >> "$GITHUB_OUTPUT"
+            tag=$(node -e 'import("node:fs").then(fs=>{const r=JSON.parse(fs.readFileSync("src/data/releases.json","utf8")).releases.find(x=>x.id==="robrix2");console.log(r?.tag??"latest");})')
+            echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.check.outputs.updated == 'true'
+        run: npm ci
+      - if: steps.check.outputs.updated == 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.check.outputs.updated == 'true'
+        run: npm run verify
+      - if: steps.check.outputs.updated == 'true'
+        run: npm run build
+        env:
+          SITE_URL: https://hagency.org/
+      - if: steps.check.outputs.updated == 'true'
+        run: node --test tests/pages.test.mjs
+        env:
+          SITE_URL: https://hagency.org/
+      - name: Commit updated release manifest
+        if: steps.check.outputs.updated == 'true'
+        env:
+          DESKTOP_TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/releases.json
+          git commit -m "chore(releases): sync latest release manifest (${DESKTOP_TAG})"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.check.outputs.updated == 'true'
+        with:
+          path: dist
+
+  deploy:
+    if: needs.sync.outputs.updated == 'true'
+    needs: sync
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

@@ -150,6 +150,33 @@ test('download platform filter selects available assets',async()=>{
   });
 });
 
+test('direct Desktop download widgets auto-detect OS, switch platforms and copy SHA256 without jumping to GitHub pages',async()=>{
+  const desktop=manifest.releases.find(release=>release.id==='robrix2');
+  const macAsset=desktop.assets.find(asset=>asset.platform==='macos');
+  const winAsset=desktop.assets.find(asset=>asset.platform==='windows');
+  for(const lang of ['en','zh-cn']){
+    await withPage(async(page,context)=>{
+      await context.grantPermissions(['clipboard-read','clipboard-write']);
+      for(const route of [`/${lang}/`,`/${lang}/projects/robrix2/`,`/${lang}/docs/install-robrix2/`,`/${lang}/get-started/`,`/${lang}/downloads/`]){
+        await go(page,route);
+        const widget=page.locator('[data-desktop-download]').first();
+        assert.equal(await widget.isVisible(),true,route);
+        assert.equal(await widget.locator('[data-primary-download]').getAttribute('href'),winAsset.url,route);
+        assert.equal(await widget.locator('[data-os-detected]').isVisible(),true,route);
+        assert.equal(await widget.locator('[data-macos-cli]').isVisible(),false,route);
+      }
+      const widget=page.locator('[data-desktop-download]').first();
+      await widget.locator('[data-installer-tab][data-platform="macos"]').click();
+      assert.equal(await widget.locator('[data-primary-download]').getAttribute('href'),macAsset.url);
+      assert.equal(await widget.locator('[data-macos-cli]').isVisible(),true);
+      await widget.locator('[data-macos-cli] [data-copy-sha]').click();
+      assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/curl -fsSL https?:\/\/[^ ]+\/install\.sh \| bash/);
+      await widget.locator('[data-file-sha]').click();
+      assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),macAsset.digest.replace(/^sha256:/,''));
+    },{userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'});
+  }
+});
+
 test('mobile navigation and layouts have no horizontal overflow',async()=>{
   const corePages=pages.filter(route=>route.split('/').filter(Boolean).length<=2 || route.includes('/projects/'));
   for(const width of [320,390,768])await withPage(async page=>{
