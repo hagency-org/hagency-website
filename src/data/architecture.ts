@@ -1,4 +1,4 @@
-import {type Text} from './site';
+import {desktopTag, type Text} from './site';
 export type ComponentInfo={title:Text;layer:Text;body:Text;interfaces:string[];boundary:Text;color:'blue'|'amber'|'teal'|'muted'};
 export const components={
   "robrix": {
@@ -19,8 +19,8 @@ export const components={
       "Pasion OAuth / PKCE"
     ],
     "boundary": {
-      "en": "Desktop rc.22 brings conversations, 4 auto-discovered runtimes and owner controls together; tool execution follows the Agent’s permissions.",
-      "zh-cn": "Desktop rc.22 集中呈现对话、4 大自动发现运行时与所有者控制，工具执行遵循 Agent 权限。"
+      "en": `Desktop ${desktopTag} brings conversations, 4 auto-discovered runtimes and owner controls together; tool execution follows the Agent’s permissions.`,
+      "zh-cn": `Desktop ${desktopTag} 集中呈现对话、4 大自动发现运行时与所有者控制，工具执行遵循 Agent 权限。`
     },
     "color": "blue"
   },

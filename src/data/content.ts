@@ -1,4 +1,4 @@
-import { type Text } from './site';
+import { desktopTag, type Text } from './site';
 export type Section = {title:Text; paragraphs:Text[]; bullets?:Text[]; code?:string; link?:{label:Text;href:string}};
 export type Article = {slug:string;title:Text;description:Text;category:Text;sections:Section[];source?:string;date?:string};
 
@@ -53,8 +53,8 @@ export const guides: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "Desktop rc.22 is available for macOS ARM64 and Windows x86-64. Choose your installer from Downloads and follow the corresponding release notes for setup and dependencies.",
-            "zh-cn": "Desktop rc.22 提供 macOS ARM64 与 Windows x86-64 安装包。在下载页选择对应版本，按版本说明完成配置并安装依赖。"
+            "en": `Desktop ${desktopTag} is available for macOS ARM64 and Windows x86-64. Download your installer directly or from Downloads and follow the corresponding release notes for setup and dependencies.`,
+            "zh-cn": `Desktop ${desktopTag} 提供 macOS ARM64 与 Windows x86-64 安装包。可直接一键下载或前往下载页选择对应版本，按版本说明完成配置并安装依赖。`
           }
         ]
       }
@@ -83,12 +83,12 @@ export const guides: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "Download the macOS ARM64 DMG or the Windows x86-64 installer. Each release includes checksums and build information.",
-            "zh-cn": "rc.22 包含 macOS ARM64 DMG、Windows x86-64 安装程序，以及校验和与构建清单；此版本没有列出 Linux、Intel macOS、Android 或 iOS 安装包。构建成功不等于已提供下载文件。"
+            "en": "Download the macOS ARM64 DMG or the Windows x86-64 installer directly above. Each release includes SHA-256 checksums and build information.",
+            "zh-cn": `上方可直接一键下载 Desktop ${desktopTag} 的 macOS ARM64 DMG 或 Windows x86-64 安装程序，随附 SHA-256 校验和与构建清单；此版本暂未发布 Linux、Intel macOS、Android 或 iOS 安装包。`
           },
           {
-            "en": "Desktop rc.22 adds unified cross-platform CLI auto-discovery and local account reuse for Codex, Claude Code, Octos and Antigravity (agy ACP v1), alongside inline pool-user search and macOS layout refinements.",
-            "zh-cn": "Desktop rc.22 新增 Codex、Claude Code、Octos 与 Antigravity（agy ACP v1）跨平台自动发现与已登录账号复用，并带来资源池内联搜人与 macOS 界面优化。"
+            "en": `Desktop ${desktopTag} includes unified cross-platform CLI auto-discovery and local account reuse for Codex, Claude Code, Octos and Antigravity (agy ACP v1), alongside inline pool-user search and macOS layout refinements.`,
+            "zh-cn": `Desktop ${desktopTag} 支持 Codex、Claude Code、Octos 与 Antigravity（agy ACP v1）跨平台自动发现与已登录账号复用，并包含资源池内联搜人与 macOS 界面优化。`
           }
         ]
       },
@@ -142,8 +142,8 @@ export const guides: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "Desktop rc.22 automatically discovers signed-in Codex, Claude Code, Octos profiles and Antigravity (agy) across macOS, Linux and Windows—including Finder, Start Menu and background service launches—and reuses your local CLI credentials without copying keys. Explicit Disconnect stays isolated per owner profile.",
-            "zh-cn": "Desktop rc.22 会在 macOS、Linux 与 Windows（含访达、开始菜单与后台服务启动场景）自动发现本机已登录的 Codex、Claude Code、Octos 配置与 Antigravity（agy），直接复用本地 CLI 凭据且不复制密钥；手动断开则按所有者配置独立持久生效。"
+            "en": `Desktop ${desktopTag} automatically discovers signed-in Codex, Claude Code, Octos profiles and Antigravity (agy) across macOS, Linux and Windows—including Finder, Start Menu and background service launches—and reuses your local CLI credentials without copying keys. Explicit Disconnect stays isolated per owner profile.`,
+            "zh-cn": `Desktop ${desktopTag} 会在 macOS、Linux 与 Windows（含访达、开始菜单与后台服务启动场景）自动发现本机已登录的 Codex、Claude Code、Octos 配置与 Antigravity（agy），直接复用本地 CLI 凭据且不复制密钥；手动断开则按所有者配置独立持久生效。`
           }
         ]
       },
@@ -271,8 +271,8 @@ export const guides: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "An Agent has a permanent owner. Desktop rc.22 keeps separate enrollment, Disconnect markers and runtime state for each account in background hosting. Device assignment controls where its work executes.",
-            "zh-cn": "Agent 拥有永久所有者。Desktop rc.22 在后台托管中为各账户保留独立注册、断开标记与运行状态，由设备分配决定任务的执行位置。"
+            "en": `An Agent has a permanent owner. Desktop ${desktopTag} keeps separate enrollment, Disconnect markers and runtime state for each account in background hosting. Device assignment controls where its work executes.`,
+            "zh-cn": `Agent 拥有永久所有者。Desktop ${desktopTag} 在后台托管中为各账户保留独立注册、断开标记与运行状态，由设备分配决定任务的执行位置。`
           }
         ]
       },
@@ -640,8 +640,8 @@ export const articles: Article[] = [
         },
         "paragraphs": [
           {
-            "en": "Use Hagency Desktop v0.5.0-rc.22 to chat, manage Agents and auto-discover signed-in Codex, Claude Code, Octos and Antigravity (agy) CLIs without copying API keys. Hagency Server combines Palpo Matrix, Pasion sign-in and Agent management in one Rust service.",
-            "zh-cn": "通过 Hagency Desktop v0.5.0-rc.22 聊天、管理 Agent，并自动发现本机已登录的 Codex、Claude Code、Octos 与 Antigravity（agy），无需拷贝密钥。Hagency Server 在单个 Rust 服务中集成 Palpo Matrix、Pasion 登录与 Agent 管理。"
+            "en": `Use Hagency Desktop ${desktopTag} to chat, manage Agents and auto-discover signed-in Codex, Claude Code, Octos and Antigravity (agy) CLIs without copying API keys. Hagency Server combines Palpo Matrix, Pasion sign-in and Agent management in one Rust service.`,
+            "zh-cn": `通过 Hagency Desktop ${desktopTag} 聊天、管理 Agent，并自动发现本机已登录的 Codex、Claude Code、Octos 与 Antigravity（agy），无需拷贝密钥。Hagency Server 在单个 Rust 服务中集成 Palpo Matrix、Pasion 登录与 Agent 管理。`
           }
         ]
       }

@@ -26,3 +26,47 @@ html[lang=zh-CN] h1,html[lang=zh-CN] h2,html[lang=zh-CN] h3,html[lang=zh-CN] h4{
 @media(max-width:640px){.use-case-row{padding-bottom:40px;margin-bottom:40px}.plain-list li{font-size:13px}.brand-preview .brand-mark{width:50px;height:50px}.brand-preview .brand>span{font-size:42px}.hero h1{font-size:clamp(72px,24vw,94px)}.hero-values{flex-wrap:wrap;justify-content:center}.download-row>div{flex:1}.download-row small{max-width:none}}
 
 .two-col>*,.project-lead-grid>*{min-width:0}.two-col{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:640px){.two-col{grid-template-columns:minmax(0,1fr)}}
+
+/* Direct Hagency Desktop installer UI */
+.desktop-download{border:1px solid var(--line);border-radius:7px;background:radial-gradient(ellipse at 15% 0,var(--glow),transparent 65%),var(--bg-2);padding:24px 26px;margin-top:26px;max-width:100%}
+.desktop-download-card{padding:30px 32px;margin:0 0 32px}
+.desktop-download-compact{padding:20px 22px;margin:22px 0 6px}
+.desktop-download-hero{margin-top:28px}
+.desktop-download-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.desktop-download-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.desktop-download-date{font:10px var(--mono);color:var(--muted)}
+.desktop-os-detected{font:10px var(--mono);color:var(--teal);border:1px solid var(--line);background:var(--surface);padding:3px 8px;border-radius:3px}
+.desktop-download-intro{margin-top:16px}
+.desktop-download-intro h2{font-size:clamp(24px,3vw,32px);margin:0}
+.desktop-download-intro p{font-size:14px;color:var(--muted);margin-top:10px;max-width:680px}
+.desktop-platform-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.desktop-platform-tab{padding:7px 13px;font-size:11px}
+.desktop-cli-box{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:5px;background:var(--bg);max-width:100%}
+.desktop-cli-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.desktop-cli-badge{font:10px var(--mono);color:var(--teal);letter-spacing:.03em}
+.desktop-cli-copy{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:4px 9px;font:10px var(--mono);color:var(--text)}
+.desktop-cli-copy:hover{border-color:var(--teal);color:var(--teal)}
+.desktop-cli-cmd{display:block;font:11px/1.6 var(--mono);color:var(--teal);overflow-wrap:anywhere;word-break:break-word}
+.desktop-cli-tip{font-size:11px!important;line-height:1.65!important;color:var(--muted)!important;margin:9px 0 0!important;max-width:none!important}
+.desktop-download-cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.desktop-download .button-row,.page-hero .desktop-download-cta-row{margin-top:16px}
+.desktop-primary-btn{gap:12px;max-width:100%;flex-wrap:wrap;text-align:left}
+.desktop-btn-meta{font:11px var(--mono);color:var(--ink);padding-left:10px;border-left:1px solid var(--ink)}
+.desktop-download-meta{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin-top:14px;padding-top:13px;border-top:1px solid var(--line-soft)}
+.desktop-file-detail{font-size:12px;color:var(--muted);line-height:1.6;min-width:0;overflow-wrap:anywhere}
+.desktop-file-detail code{font:11px var(--mono);color:var(--text)}
+.desktop-sha-btn{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 9px;font:10px var(--mono);color:var(--muted);max-width:100%;text-align:left}
+.desktop-sha-btn:hover{border-color:var(--teal);color:var(--teal)}
+.desktop-sha-btn code{color:var(--text);overflow-wrap:anywhere}
+.desktop-sha-inline{margin-top:8px}
+.desktop-direct-list{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:12px;font-size:11px;color:var(--muted)}
+.desktop-direct-prefix{font:10px var(--mono);color:var(--muted)}
+.desktop-direct-link{display:inline-flex;align-items:center;gap:5px;color:var(--teal);font:11px var(--mono);text-decoration:none!important;overflow-wrap:anywhere}
+.desktop-direct-link:hover{text-decoration:underline!important;text-underline-offset:3px}
+.article-download-wrap{margin-bottom:38px}
+.prose a.button{color:var(--ink);text-decoration:none}
+.prose a.button-quiet{color:var(--text);text-decoration:none}
+.article-download-wrap .desktop-download-intro h2{margin-bottom:0}
+.article-download-wrap .desktop-download-intro p{margin-bottom:0;font-size:14px;line-height:1.7}
+.project-installer-row .button-small{white-space:nowrap;flex-shrink:0}
+@media(max-width:640px){.desktop-download,.desktop-download-card,.desktop-download-compact{padding:18px 16px}.desktop-primary-btn{width:100%;justify-content:center;gap:8px;padding:12px 14px}.desktop-btn-meta{border-left:0;padding-left:0}.desktop-download-cta-row>.button-quiet{width:100%}.project-installer-row{flex-wrap:wrap}}

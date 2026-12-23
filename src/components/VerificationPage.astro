@@ -1,5 +1,5 @@
 ---
-import {b,t,url,type Locale} from '@/data/site';
+import {b,t,url,desktopTag,type Locale} from '@/data/site';
 import features from '@/data/capabilities.json';
 interface Props {lang:Locale;compare?:boolean}
 const {lang,compare=false}=Astro.props;
@@ -17,7 +17,7 @@ const availability={development:b('Development version','开发版'),'runtime-de
     <p class="audit-boundary">{t(compare?row.comparisonNote:row.boundary,lang)}</p>
     <div class="audit-links"><a href={url(lang,"docs/"+row.guide)}>{t(b('Read the guide','阅读配置指南'),lang)} →</a></div>
   </article>)}</div>
-  <details class="audit-pins"><summary>{t(b('Source code and versions','源码与版本'),lang)}</summary><ul>{Object.entries(features.pins).filter(([key])=>compare||key==='desktop'||key==='server').map(([key,pin])=><li><a href={"https://github.com/"+pin.repository+"/tree/"+pin.commit}>{key==='desktop'?'Hagency Desktop':key==='server'?'Hagency Server':key==='buzzApp'?'Buzz Desktop':'Buzz'}</a></li>)}</ul><p>{t(b('Get Desktop rc.22 from Downloads and follow its setup guide to connect a local runtime.','在下载页获取 Desktop rc.22，并按配置指南接入本地运行时。'),lang)}</p></details>
+  <details class="audit-pins"><summary>{t(b('Source code and versions','源码与版本'),lang)}</summary><ul>{Object.entries(features.pins).filter(([key])=>compare||key==='desktop'||key==='server').map(([key,pin])=><li><a href={"https://github.com/"+pin.repository+"/tree/"+pin.commit}>{key==='desktop'?'Hagency Desktop':key==='server'?'Hagency Server':key==='buzzApp'?'Buzz Desktop':'Buzz'}</a></li>)}</ul><p>{t(b(`Download Desktop ${desktopTag} directly and follow its setup guide to connect a local runtime.`,`直接下载 Desktop ${desktopTag}，并按配置指南接入本地运行时。`),lang)}</p></details>
 </section>
 <script>
   document.querySelectorAll<HTMLElement>('[data-verification]').forEach(root=>{

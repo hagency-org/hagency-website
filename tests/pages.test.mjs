@@ -67,9 +67,16 @@ test('GitHub Pages serves localized routes and assets under its base path', asyn
         await stat(file);
       }
     }
-    for (const path of ['sitemap.xml', 'en/rss.xml', 'zh-cn/rss.xml']) {
-      const content = await (await fetch(origin + prefix + path)).text();
-      assert.ok(content.includes(publicOrigin + prefix));
+    for (const path of ['sitemap.xml', 'en/rss.xml', 'zh-cn/rss.xml', 'install.sh']) {
+      const res = await fetch(origin + prefix + path);
+      assert.equal(res.status, 200, path);
+      const content = await res.text();
+      if (path === 'install.sh') {
+        assert.match(content, /^#!\/usr\/bin\/env bash/);
+        assert.match(content, /DEFAULT_ARM64_SHA256="[a-f0-9]{64}"/);
+      } else {
+        assert.ok(content.includes(publicOrigin + prefix));
+      }
       assert.ok(!content.includes('localhost:4328'));
     }
     const outside = prefix === '/' ? '/hagency-website/en/' : '/en/';

@@ -87,6 +87,98 @@ platformSelect?.addEventListener('change', () => {
   });
 });
 
+type InstallerEntry = {
+  name: string;
+  url: string;
+  platform: string;
+  arch: string;
+  ext: string;
+  sizeMb: string;
+  sha: string;
+  shaShort: string;
+  pill: string;
+  cta: string;
+  detail: string;
+};
+
+function detectVisitorPlatform(): string | null {
+  const uaData = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData;
+  const raw = `${uaData?.platform ?? ''} ${navigator.platform ?? ''} ${navigator.userAgent ?? ''}`.toLowerCase();
+  if (/iphone|ipad|ipod/.test(raw) || (/mac/.test(raw) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/android/.test(raw)) return 'android';
+  if (/win/.test(raw)) return 'windows';
+  if (/mac/.test(raw)) return 'macos';
+  if (/linux/.test(raw)) return 'linux';
+  return null;
+}
+
+const detectedPlatform = detectVisitorPlatform();
+
+document.querySelectorAll<HTMLElement>('[data-desktop-download]').forEach(widget => {
+  let installers: InstallerEntry[] = [];
+  try { installers = JSON.parse(widget.dataset.installers ?? '[]'); } catch { return; }
+  if (!installers.length) return;
+
+  const tabs = [...widget.querySelectorAll<HTMLButtonElement>('[data-installer-tab]')];
+  const primaryLink = widget.querySelector<HTMLAnchorElement>('[data-primary-download]');
+  const primaryCta = widget.querySelector<HTMLElement>('[data-primary-cta]');
+  const primaryMeta = widget.querySelector<HTMLElement>('[data-primary-meta]');
+  const primaryDetail = widget.querySelector<HTMLElement>('[data-primary-detail]');
+  const shaButton = widget.querySelector<HTMLButtonElement>('[data-file-sha]');
+  const shaShort = shaButton?.querySelector<HTMLElement>('[data-sha-short]');
+  const shaLabel = shaButton?.querySelector<HTMLElement>('[data-sha-label]');
+  const osBadge = widget.querySelector<HTMLElement>('[data-os-detected]');
+  const macosCli = widget.querySelector<HTMLElement>('[data-macos-cli]');
+
+  const selectInstaller = (index: number, matchedOs = false) => {
+    const item = installers[index];
+    if (!item) return;
+    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
+    if (macosCli) macosCli.hidden = item.platform !== 'macos';
+    if (primaryLink) primaryLink.href = item.url;
+    if (primaryCta) primaryCta.textContent = item.cta;
+    if (primaryMeta) primaryMeta.textContent = `${item.ext} · ${item.sizeMb}`;
+    if (primaryDetail) {
+      primaryDetail.replaceChildren();
+      primaryDetail.append(`${item.detail} · `);
+      const code = document.createElement('code');
+      code.textContent = item.name;
+      primaryDetail.append(code);
+    }
+    if (shaButton) {
+      shaButton.hidden = !item.sha;
+      shaButton.dataset.sha = item.sha;
+      if (shaLabel && shaButton.dataset.copyLabel) shaLabel.textContent = shaButton.dataset.copyLabel;
+      if (shaShort) shaShort.textContent = item.shaShort;
+    }
+    if (osBadge) osBadge.hidden = !matchedOs;
+  };
+
+  tabs.forEach((tab, index) => tab.addEventListener('click', () => selectInstaller(index, tab.dataset.platform === detectedPlatform)));
+
+  if (detectedPlatform) {
+    const matchIndex = installers.findIndex(item => item.platform === detectedPlatform);
+    if (matchIndex >= 0) selectInstaller(matchIndex, true);
+  }
+});
+
+document.querySelectorAll<HTMLButtonElement>('[data-copy-sha]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const sha = button.dataset.sha;
+    if (!sha) return;
+    const label = button.querySelector<HTMLElement>('[data-sha-label]');
+    const copyLabel = button.dataset.copyLabel ?? label?.textContent ?? '';
+    const copiedLabel = button.dataset.copiedLabel ?? 'Copied';
+    try {
+      await navigator.clipboard.writeText(sha);
+      if (label) label.textContent = copiedLabel;
+      setTimeout(() => { if (label) label.textContent = copyLabel; }, 1800);
+    } catch {
+      // Clipboard unavailable; code element remains selectable.
+    }
+  });
+});
+
 document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(button => button.addEventListener('click', () => {
   const container = button.closest('[data-filter-group]');
   container?.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach(item => { item.setAttribute('aria-pressed', String(item === button)); });

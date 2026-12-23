@@ -1,3 +1,5 @@
+import releasesManifest from './releases.json';
+
 // Historical project IDs are retained for existing links and archived asset references.
 export const locales = ['en', 'zh-cn'] as const;
 export type Locale = typeof locales[number];
@@ -6,8 +8,41 @@ export const b = (en: string, cn: string): Text => ({ en, 'zh-cn': cn });
 export const t = (text: Text, lang: Locale) => text[lang];
 export const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 export const url = (lang: Locale, slug = '') => asset(`${lang}/${slug ? `${slug}/` : ''}`);
-export const verified = '2026-12-04';
 export const repos = {hagency:'https://github.com/hagency-org/hagency-server',robrix2:'https://github.com/hagency-org/hagency-desktop',palpo:'https://github.com/palpo-im/palpo'};
+
+export type ReleaseAsset = {
+  name: string;
+  url: string;
+  size: number;
+  platform: string;
+  arch: string;
+  signature: string | null;
+  digest?: string;
+};
+export type ReleaseRecord = {
+  id: keyof typeof repos;
+  tag: string;
+  publishedAt: string;
+  prerelease: boolean;
+  source: string;
+  assets: ReleaseAsset[];
+  checksums: string | null;
+};
+
+export const releaseRecords = releasesManifest.releases as ReleaseRecord[];
+export const desktopRelease = releaseRecords.find(r => r.id === 'robrix2')!;
+export const palpoRelease = releaseRecords.find(r => r.id === 'palpo')!;
+export const serverRelease = releaseRecords.find(r => r.id === 'hagency')!;
+export const desktopTag = desktopRelease.tag;
+export const desktopVersion = desktopTag.replace(/^v/, '');
+export const palpoTag = palpoRelease.tag;
+export const palpoVersion = palpoTag.replace(/^v/, '');
+export const verified = releasesManifest.verifiedAt.slice(0, 10);
+
+const verifiedDate = new Date(releasesManifest.verifiedAt);
+const enVerified = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(verifiedDate);
+const zhVerified = `${verifiedDate.getUTCFullYear()} 年 ${verifiedDate.getUTCMonth() + 1} 月 ${verifiedDate.getUTCDate()} 日`;
+
 export type Feature = { title: Text; body: Text };
 export type Project = {id: keyof typeof repos; name:string; number:string; color:string; role:Text; headline:Text; description:Text; short:Text; version:string; date:string; technology:string[]; features:Feature[]; preview:Text; install:string};
 
@@ -137,8 +172,8 @@ export const ui = {
     "zh-cn": "Hagency Desktop 与 Server 基于开源基础构建，Palpo、Pasion、Makepad 和 Robius 保留各自的许可与署名。"
   },
   "lastVerified": {
-    "en": "Updated December 4, 2026",
-    "zh-cn": "更新于 2026 年 12 月 4 日"
+    "en": `Updated ${enVerified}`,
+    "zh-cn": `更新于 ${zhVerified}`
   },
   "readGuide": {
     "en": "Read the guide",
@@ -408,8 +443,8 @@ export const projects: Project[] = [
       "en": "Chat, 4 local runtimes and Agent controls.",
       "zh-cn": "聊天、4 大本地运行时与 Agent 控制。"
     },
-    "version": "0.5.0-rc.22",
-    "date": "2026-12-04",
+    "version": desktopVersion,
+    "date": desktopRelease.publishedAt.slice(0, 10),
     "technology": [
       "Rust",
       "Makepad",
@@ -459,8 +494,8 @@ export const projects: Project[] = [
       }
     ],
     "preview": {
-      "en": "rc.22 provides Apple Silicon macOS and Windows x86-64 installers with unified cross-platform auto-discovery and local sign-in reuse for Codex, Claude Code, Octos and Antigravity (ACP v1), inline pool-user search, Claude container confinement, and macOS layout polish.",
-      "zh-cn": "rc.22 提供 Apple Silicon macOS 与 Windows x86-64 安装包，支持 Codex、Claude Code、Octos 与 Antigravity（ACP v1）跨平台自动发现与已登录账号复用、资源池内联搜人、Claude 容器隔离及 macOS 界面适配。"
+      "en": `Desktop ${desktopTag} provides Apple Silicon macOS and Windows x86-64 installers with unified cross-platform auto-discovery and local sign-in reuse for Codex, Claude Code, Octos and Antigravity (ACP v1), inline pool-user search, Claude container confinement, and macOS layout polish.`,
+      "zh-cn": `Desktop ${desktopTag} 提供 Apple Silicon macOS 与 Windows x86-64 安装包，支持 Codex、Claude Code、Octos 与 Antigravity（ACP v1）跨平台自动发现与已登录账号复用、资源池内联搜人、Claude 容器隔离及 macOS 界面适配。`
     },
     "install": "git clone https://github.com/hagency-org/hagency-desktop.git\ncd hagency-desktop\n# See README.md for development setup."
   },
@@ -486,7 +521,7 @@ export const projects: Project[] = [
       "zh-cn": "Pasion 登录、Matrix 与 Agent 管理。"
     },
     "version": "source",
-    "date": "2026-12-04",
+    "date": verified,
     "technology": [
       "Rust",
       "Palpo",
@@ -562,8 +597,8 @@ export const projects: Project[] = [
       "en": "Rooms, devices, events and federation.",
       "zh-cn": "房间、设备、事件与联邦。"
     },
-    "version": "0.6.0",
-    "date": "2026-11-17",
+    "version": palpoVersion,
+    "date": palpoRelease.publishedAt.slice(0, 10),
     "technology": [
       "Rust",
       "Matrix",
@@ -613,8 +648,8 @@ export const projects: Project[] = [
       }
     ],
     "preview": {
-      "en": "Palpo v0.6.0 publishes macOS ARM64, Linux x86-64 and Windows x86-64 archives. Hagency Server pins a specific Palpo source revision; that revision is a different baseline from this standalone release.",
-      "zh-cn": "Palpo v0.6.0 提供 macOS ARM64、Linux x86-64 与 Windows x86-64 压缩包。Hagency Server 固定使用特定 Palpo 源码版本，与独立发行版是不同基线。"
+      "en": `Palpo ${palpoTag} publishes macOS ARM64, Linux x86-64 and Windows x86-64 archives. Hagency Server pins a specific Palpo source revision; that revision is a different baseline from this standalone release.`,
+      "zh-cn": `Palpo ${palpoTag} 提供 macOS ARM64、Linux x86-64 与 Windows x86-64 压缩包。Hagency Server 固定使用特定 Palpo 源码版本，与独立发行版是不同基线。`
     },
     "install": "# For the complete Hagency stack, follow Hagency Server deployment.\n# For standalone Matrix, review Palpo’s own requirements.\ngit clone https://github.com/palpo-im/palpo.git"
   }
@@ -629,8 +664,8 @@ export const paths = [
       "zh-cn": "使用 Agent"
     },
     "description": {
-      "en": "Download Desktop v0.5.0-rc.22, sign in to a compatible server, and let it auto-discover your local Codex, Claude, Octos or Antigravity CLI.",
-      "zh-cn": "下载 Desktop v0.5.0-rc.22 并登录兼容服务器，自动发现本机已登录的 Codex、Claude、Octos 或 Antigravity，立刻创建个人 Agent。"
+      "en": `Download Desktop ${desktopTag} directly, sign in to a compatible server, and let it auto-discover your local Codex, Claude, Octos or Antigravity CLI.`,
+      "zh-cn": `直接下载 Desktop ${desktopTag} 并登录兼容服务器，自动发现本机已登录的 Codex、Claude、Octos 或 Antigravity，立刻创建个人 Agent。`
     },
     "href": "docs/install-robrix2",
     "label": {
@@ -681,8 +716,8 @@ export const faqs = [
       "zh-cn": "接入 Codex、Claude、Octos 或 Antigravity 需要复制密钥或手动配 PATH 吗？"
     },
     "body": {
-      "en": "No. Desktop v0.5.0-rc.22 automatically discovers installed Codex, Claude Code, Octos and Antigravity (agy) CLIs across macOS, Linux and Windows—including Finder, Dock, Start Menu and background daemon launches—and directly reuses your existing local CLI sign-ins. Explicit Disconnect stays persisted per owner account.",
-      "zh-cn": "不需要。Desktop v0.5.0-rc.22 会在 macOS、Linux 与 Windows（含访达、程序坞、开始菜单及后台守护进程启动场景）自动发现已安装的 Codex、Claude Code、Octos 与 Antigravity（agy），直接复用现有本地登录态，无需拷贝任何 API Key；手动断开也按所有者账户独立持久化隔离。"
+      "en": `No. Desktop ${desktopTag} automatically discovers installed Codex, Claude Code, Octos and Antigravity (agy) CLIs across macOS, Linux and Windows—including Finder, Dock, Start Menu and background daemon launches—and directly reuses your existing local CLI sign-ins. Explicit Disconnect stays persisted per owner account.`,
+      "zh-cn": `不需要。Desktop ${desktopTag} 会在 macOS、Linux 与 Windows（含访达、程序坞、开始菜单及后台守护进程启动场景）自动发现已安装的 Codex、Claude Code、Octos 与 Antigravity（agy），直接复用现有本地登录态，无需拷贝任何 API Key；手动断开也按所有者账户独立持久化隔离。`
     }
   },
   {

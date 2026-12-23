@@ -1,0 +1,225 @@
+---
+import { b, t, ui, url, asset, desktopRelease, type Locale, type ReleaseAsset } from '@/data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Locale;
+  variant?: 'hero' | 'card' | 'compact';
+}
+
+const { lang, variant = 'card' } = Astro.props;
+const installScriptUrl =
+  Astro.site?.protocol === 'https:'
+    ? new URL(asset('install.sh'), Astro.site).href
+    : 'https://hagency.org/install.sh';
+const macosInstallCmd = `curl -fsSL ${installScriptUrl} | bash`;
+
+function formatAsset(item: ReleaseAsset) {
+  const sizeMb = `${(item.size / 1048576).toFixed(1)} MB`;
+  const extMatch = item.name.match(/\.(dmg|exe|appimage|deb|apk|tar\.gz|zip)$/i);
+  const ext = extMatch ? `.${extMatch[1].toLowerCase()}` : '';
+  const sha = item.digest?.replace(/^sha256:/, '') ?? '';
+  const shaShort = sha ? `${sha.slice(0, 8)}…${sha.slice(-8)}` : '';
+
+  if (item.platform === 'macos') {
+    const isArm = item.arch === 'ARM64';
+    return {
+      ...item,
+      key: `${item.platform}-${item.arch}`,
+      ext,
+      sizeMb,
+      sha,
+      shaShort,
+      pill: isArm
+        ? t(b('macOS · Apple Silicon', 'macOS · Apple Silicon'), lang)
+        : t(b('macOS · Intel', 'macOS · Intel'), lang),
+      cta: isArm
+        ? t(b('Download for macOS', '直接下载 macOS 版'), lang)
+        : t(b('Download for macOS (Intel)', '直接下载 macOS (Intel) 版'), lang),
+      detail: isArm
+        ? t(b('Apple Silicon (M1–M4) · DMG installer', 'Apple Silicon (M1–M4) · DMG 磁盘映像'), lang)
+        : t(b('Intel Mac · DMG installer', 'Intel 芯片 · DMG 磁盘映像'), lang),
+    };
+  }
+  if (item.platform === 'windows') {
+    return {
+      ...item,
+      key: `${item.platform}-${item.arch}`,
+      ext,
+      sizeMb,
+      sha,
+      shaShort,
+      pill: t(b('Windows · x64', 'Windows · x64'), lang),
+      cta: t(b('Download for Windows', '直接下载 Windows 版'), lang),
+      detail: t(b('Windows 10 / 11 (x86-64) · Setup EXE', 'Windows 10 / 11 (x86-64) · EXE 安装程序'), lang),
+    };
+  }
+  return {
+    ...item,
+    key: `${item.platform}-${item.arch}-${ext}`,
+    ext,
+    sizeMb,
+    sha,
+    shaShort,
+    pill: `${item.platform === 'linux' ? 'Linux' : item.platform} · ${item.arch}${ext ? ` (${ext})` : ''}`,
+    cta: t(b(`Download for Linux (${ext || item.arch})`, `直接下载 Linux 版 (${ext || item.arch})`), lang),
+    detail: `${item.name} · ${sizeMb}`,
+  };
+}
+
+const installers = desktopRelease.assets.map(formatAsset);
+const primary = installers[0];
+const hasMacos = installers.some(i => i.platform === 'macos');
+const publishedDate = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : 'zh-CN', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+}).format(new Date(desktopRelease.publishedAt));
+---
+{primary && (
+  <div
+    class:list={['desktop-download', `desktop-download-${variant}`]}
+    data-desktop-download
+    data-installers={JSON.stringify(installers)}
+  >
+    <div class="desktop-download-top">
+      <div class="desktop-download-heading">
+        <span class="eyebrow">
+          <span class="status-dot"></span>
+          {t(b('DIRECT INSTALLER', '官方安装包直下'), lang)} · {desktopRelease.tag}
+        </span>
+        <span class="desktop-download-date">{publishedDate}</span>
+      </div>
+      <span class="desktop-os-detected" data-os-detected hidden>
+        {t(b('Matched to your OS', '已匹配当前系统'), lang)}
+      </span>
+    </div>
+
+    {variant === 'card' && (
+      <div class="desktop-download-intro">
+        <h2>{t(b('Download Hagency Desktop', '直接下载 Hagency Desktop'), lang)}</h2>
+        <p>
+          {t(
+            b(
+              'Click below to download the installer package directly from this page—no GitHub navigation needed.',
+              '点击下方按钮即可在当前页面直接拉起安装包下载，无需跳转 GitHub 页面。',
+            ),
+            lang,
+          )}
+        </p>
+      </div>
+    )}
+
+    <div
+      class="desktop-platform-tabs"
+      role="group"
+      aria-label={t(b('Choose operating system', '选择操作系统'), lang)}
+    >
+      {installers.map((item, index) => (
+        <button
+          type="button"
+          class="filter-button desktop-platform-tab"
+          data-installer-tab={index}
+          data-platform={item.platform}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {item.pill}
+        </button>
+      ))}
+    </div>
+
+    {hasMacos && (
+      <div class="desktop-cli-box" data-macos-cli hidden={primary.platform !== 'macos'}>
+        <div class="desktop-cli-header">
+          <span class="desktop-cli-badge">
+            {t(b('macOS Terminal Quick Install · No Gatekeeper prompt', 'macOS 终端一键安装 · 免系统安全弹窗（推荐）'), lang)}
+          </span>
+          <button
+            type="button"
+            class="desktop-cli-copy"
+            data-copy-sha
+            data-sha={macosInstallCmd}
+            data-copy-label={t(b('Copy command', '复制命令'), lang)}
+            data-copied-label={t(b('Copied', '已复制'), lang)}
+          >
+            <Icon name="copy" size={13} />
+            <span data-sha-label>{t(b('Copy command', '复制命令'), lang)}</span>
+          </button>
+        </div>
+        <code class="desktop-cli-cmd">{macosInstallCmd}</code>
+        {variant !== 'compact' && (
+          <p class="desktop-cli-tip">
+            {t(
+              b(
+                'Verifies SHA-256 and installs straight to /Applications without browser quarantine warnings. If opening the browser-downloaded .dmg directly, allow it once in System Settings → Privacy & Security.',
+                '自动核验 SHA-256 并装入 /Applications，首次打开零系统拦截弹窗；若直接双击浏览器下载的 .dmg 遇拦截，在「系统设置 → 隐私与安全性」点一次“仍要打开”即可。',
+              ),
+              lang,
+            )}
+          </p>
+        )}
+      </div>
+    )}
+
+    <div class="desktop-download-cta-row">
+      <a
+        class="button desktop-primary-btn"
+        href={primary.url}
+        data-primary-download
+      >
+        <Icon name="download" size={18} />
+        <span data-primary-cta>{primary.cta}</span>
+        <span class="desktop-btn-meta" data-primary-meta>{primary.ext} · {primary.sizeMb}</span>
+      </a>
+
+      {variant === 'hero' && (
+        <a class="button button-quiet" href={url(lang, 'docs/install-robrix2')}>
+          {t(b('Install guide', '安装指南'), lang)}
+          <Icon size={16} />
+        </a>
+      )}
+    </div>
+
+    <div class="desktop-download-meta">
+      <span class="desktop-file-detail" data-primary-detail>
+        {primary.detail} · <code>{primary.name}</code>
+      </span>
+      {primary.sha && (
+        <button
+          type="button"
+          class="desktop-sha-btn"
+          data-copy-sha
+          data-file-sha
+          data-sha={primary.sha}
+          data-copy-label={t(b('Copy SHA256', '复制 SHA256'), lang)}
+          data-copied-label={t(b('Copied SHA256', '已复制 SHA256'), lang)}
+        >
+          <Icon name="copy" size={13} />
+          <span data-sha-label>{t(b('Copy SHA256', '复制 SHA256'), lang)}</span>
+          <code data-sha-short>{primary.shaShort}</code>
+        </button>
+      )}
+    </div>
+
+    <div class="desktop-direct-list" aria-label={t(b('Direct package links', '全部平台直下链接'), lang)}>
+      <span class="desktop-direct-prefix">{t(b('Direct files:', '一键直下文件：'), lang)}</span>
+      {installers.map(item => (
+        <a class="desktop-direct-link" href={item.url} data-direct-platform={item.platform}>
+          <Icon name="download" size={13} />
+          <span>{item.pill} ({item.ext} · {item.sizeMb})</span>
+        </a>
+      ))}
+      {desktopRelease.checksums && (
+        <a class="desktop-direct-link" href={desktopRelease.checksums}>
+          <span>SHA256SUMS.txt</span>
+        </a>
+      )}
+      {variant !== 'card' && (
+        <a class="desktop-direct-link" href={url(lang, 'downloads')}>
+          <span>{t(ui.downloads, lang)} →</span>
+        </a>
+      )}
+    </div>
+  </div>
+)}
