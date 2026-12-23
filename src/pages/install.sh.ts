@@ -73,8 +73,24 @@ else
 fi
 
 DEST_APP="\$INSTALL_DIR/\$APP_NAME"
-if pgrep -f "\$DEST_APP/Contents/MacOS/" >/dev/null 2>&1 && [[ "\${HAGENCY_FORCE:-0}" != "1" ]]; then
-  error "Hagency Desktop is currently running. Please quit the app first (or set HAGENCY_FORCE=1)."
+is_desktop_ui_running() {
+  [[ -d "\$DEST_APP" ]] || return 1
+  ps -axo command= | awk -v bin="\$DEST_APP/Contents/MacOS/hagency" '
+    index(\$0, bin) == 1 {
+      rest = substr(\$0, length(bin) + 1)
+      if (rest == "" || rest ~ /^[[:space:]]/) {
+        sub(/^[[:space:]]+/, "", rest)
+        if (rest !~ /^(daemon|guardian|--hagency-extract-document)([[:space:]]|\$)/) {
+          found = 1
+        }
+      }
+    }
+    END { exit(found ? 0 : 1) }
+  '
+}
+
+if is_desktop_ui_running && [[ "\${HAGENCY_FORCE:-0}" != "1" ]]; then
+  error "Hagency Desktop is currently open. Please quit the app first (or set HAGENCY_FORCE=1)."
 fi
 
 WORK_DIR="\$(mktemp -d "\${TMPDIR:-/tmp}/hagency-install.XXXXXX")"
