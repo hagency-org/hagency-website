@@ -76,6 +76,7 @@ test('GitHub Pages serves localized routes and assets under its base path', asyn
       if (path === 'install.sh') {
         assert.match(content, /^#!\/usr\/bin\/env bash/);
         assert.match(content, /DEFAULT_ARM64_SHA256="[a-f0-9]{64}"/);
+        assert.match(content, /printf 'Y\\n' \| PAGER=cat hdiutil attach/);
       } else {
         assert.ok(content.includes(publicOrigin + prefix));
       }

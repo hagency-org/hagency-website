@@ -126,7 +126,9 @@ fi
 
 info "Mounting disk image and installing to \$DEST_APP..."
 mkdir -p "\$MNT_DIR"
-hdiutil attach -nobrowse -readonly -quiet -mountpoint "\$MNT_DIR" "\$DMG_FILE"
+# cargo-packager embeds the Apache-2.0 license SLA in the DMG; accept it non-interactively
+# so \`curl ... | bash\` does not block in \`more\` or fail on closed pipe stdin.
+printf 'Y\\n' | PAGER=cat hdiutil attach -nobrowse -readonly -quiet -mountpoint "\$MNT_DIR" "\$DMG_FILE" >/dev/null
 MOUNTED=1
 
 SRC_APP="\$MNT_DIR/\$APP_NAME"
