@@ -1,7 +1,9 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createServer } from 'node:http';
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { chmod, mkdtemp, mkdir, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { resolve, join, extname, sep } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -74,6 +76,7 @@ test('GitHub Pages serves localized routes and assets under its base path', asyn
       if (path === 'install.sh') {
         assert.match(content, /^#!\/usr\/bin\/env bash/);
         assert.match(content, /DEFAULT_ARM64_SHA256="[a-f0-9]{64}"/);
+        assert.match(content, /printf 'Y\\n' \| PAGER=cat hdiutil attach/);
       } else {
         assert.ok(content.includes(publicOrigin + prefix));
       }
@@ -96,6 +99,79 @@ test('GitHub Pages serves Matrix well-known delegation for hagency.org', async (
   assert.equal(serverRes.status, 200);
   const serverDoc = await serverRes.json();
   assert.equal(serverDoc['m.server'], 'client.hagency.org:443');
+});
+test('install.sh ignores uninstalled bundles and background daemons while blocking open GUI apps', async () => {
+  if (process.platform === 'win32') return;
+  const scriptText = await (await fetch(origin + prefix + 'install.sh')).text();
+  const work = await mkdtemp(join(tmpdir(), 'hagency-install-test-'));
+  try {
+    const binDir = join(work, 'bin');
+    const appsDir = join(work, 'Applications');
+    const appBundle = join(appsDir, 'Hagency Desktop.app');
+    const scriptFile = join(work, 'install.sh');
+    await mkdir(binDir, { recursive: true });
+    await mkdir(appsDir, { recursive: true });
+    await writeFile(scriptFile, scriptText, 'utf8');
+
+    const writeStub = async (name, body) => {
+      const p = join(binDir, name);
+      await writeFile(p, `#!/usr/bin/env bash\n${body}\n`, 'utf8');
+      await chmod(p, 0o755);
+    };
+    await writeStub('uname', 'if [[ "${1:-}" == "-s" ]]; then echo Darwin; else echo arm64; fi');
+    await writeStub('ps', 'printf "%s\\n" "$MOCK_PS_LINES"');
+    // Stop cleanly right at the download step so we know the running-app guard passed.
+    await writeStub('curl', 'echo "REACHED_DOWNLOAD" >&2; exit 42');
+
+    const runInstaller = (mockPs, extraEnv = {}) => {
+      try {
+        execFileSync('bash', [scriptFile], {
+          env: {
+            ...process.env,
+            PATH: `${binDir}:${process.env.PATH}`,
+            HAGENCY_INSTALL_DIR: appsDir,
+            MOCK_PS_LINES: mockPs,
+            ...extraEnv,
+          },
+          stdio: 'pipe',
+          encoding: 'utf8',
+        });
+        return { code: 0, stderr: '' };
+      } catch (err) {
+        return { code: err.status, stderr: String(err.stderr ?? '') };
+      }
+    };
+
+    // 1. App bundle removed from disk while old owner-daemon or GUI process remains in ps: allowed.
+    let res = runInstaller(`${appBundle}/Contents/MacOS/hagency daemon run --home /tmp/owner`);
+    assert.equal(res.code, 42);
+    assert.match(res.stderr, /REACHED_DOWNLOAD/);
+
+    // 2. App bundle exists on disk and background daemon/guardian/document workers are running: allowed.
+    await mkdir(appBundle, { recursive: true });
+    res = runInstaller([
+      `${appBundle}/Contents/MacOS/hagency daemon run --home /Users/test/Library/Application Support/Hagency/owner-daemon`,
+      `${appBundle}/Contents/MacOS/hagency guardian`,
+      `${appBundle}/Contents/MacOS/hagency --hagency-extract-document`,
+      `${appBundle}/Contents/MacOS/octos serve`,
+    ].join('\n'));
+    assert.equal(res.code, 42);
+    assert.match(res.stderr, /REACHED_DOWNLOAD/);
+
+    // 3. App bundle exists on disk and GUI app is open: blocked unless HAGENCY_FORCE=1.
+    res = runInstaller([
+      `${appBundle}/Contents/MacOS/hagency daemon run --home /tmp/owner`,
+      `${appBundle}/Contents/MacOS/hagency`,
+    ].join('\n'));
+    assert.equal(res.code, 1);
+    assert.match(res.stderr, /Hagency Desktop is currently open/);
+
+    res = runInstaller(`${appBundle}/Contents/MacOS/hagency`, { HAGENCY_FORCE: '1' });
+    assert.equal(res.code, 42);
+    assert.match(res.stderr, /REACHED_DOWNLOAD/);
+  } finally {
+    await rm(work, { recursive: true, force: true });
+  }
 });
 test('GitHub Pages keeps locale search screenshots and architecture interactive', async () => {
   for (const lang of ['en', 'zh-cn']) await withPage(async page => {
