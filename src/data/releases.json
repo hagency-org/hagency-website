@@ -1,33 +1,33 @@
 {
-  "verifiedAt": "2026-12-23T10:27:49.457Z",
+  "verifiedAt": "2026-12-24T18:51:14.153Z",
   "releases": [
     {
       "id": "robrix2",
-      "tag": "v0.5.0-rc.26",
-      "publishedAt": "2026-12-23T09:19:37Z",
+      "tag": "v0.5.0-rc.27",
+      "publishedAt": "2026-12-24T15:16:55Z",
       "prerelease": true,
-      "source": "https://github.com/hagency-org/hagency-desktop/releases/tag/v0.5.0-rc.26",
+      "source": "https://github.com/hagency-org/hagency-desktop/releases/tag/v0.5.0-rc.27",
       "assets": [
         {
           "name": "hagency-desktop-macos-arm64.dmg",
-          "url": "https://github.com/hagency-org/hagency-desktop/releases/download/v0.5.0-rc.26/hagency-desktop-macos-arm64.dmg",
-          "size": 171549389,
+          "url": "https://github.com/hagency-org/hagency-desktop/releases/download/v0.5.0-rc.27/hagency-desktop-macos-arm64.dmg",
+          "size": 171911822,
           "platform": "macos",
           "arch": "ARM64",
           "signature": null,
-          "digest": "sha256:6ecc73d226dac9d27e8c606b77891cd6b951c3b54c2f8ff166e144595ad117c8"
+          "digest": "sha256:afce66482c891c601636b5125d52efad6a2028d9baa225f4b21ba8a3fe74c78b"
         },
         {
           "name": "hagency-desktop-windows-amd64.exe",
-          "url": "https://github.com/hagency-org/hagency-desktop/releases/download/v0.5.0-rc.26/hagency-desktop-windows-amd64.exe",
-          "size": 127206341,
+          "url": "https://github.com/hagency-org/hagency-desktop/releases/download/v0.5.0-rc.27/hagency-desktop-windows-amd64.exe",
+          "size": 127488095,
           "platform": "windows",
           "arch": "x86-64",
           "signature": null,
-          "digest": "sha256:664457e8a396452aed19671e0796d65a16a3592156a5ca90cbbaefe37f8b8f7b"
+          "digest": "sha256:475e2bf242ffbb4fdd53cc53059e71b6e03fd9561f07705acfbc01769e6ceba3"
         }
       ],
-      "checksums": "https://github.com/hagency-org/hagency-desktop/releases/download/v0.5.0-rc.26/SHA256SUMS.txt"
+      "checksums": "https://github.com/hagency-org/hagency-desktop/releases/download/v0.5.0-rc.27/SHA256SUMS.txt"
     },
     {
       "id": "palpo",
